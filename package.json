@@ -1,0 +1,15 @@
+{
+  "name": "forgex-landing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "ForgeX marketing landing page (static site for CDN)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

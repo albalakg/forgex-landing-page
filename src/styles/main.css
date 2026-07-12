@@ -1,0 +1,12 @@
+/* Non-critical / full-page styles — expanded in later steps */
+
+.site-header,
+.site-footer,
+main {
+  padding: 1rem 1.25rem;
+}
+
+.site-brand {
+  margin: 0;
+  font-weight: 700;
+}
