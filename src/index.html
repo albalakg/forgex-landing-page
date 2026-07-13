@@ -3,7 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ForgeX</title>
+    <title>ForgeX — Game Backend, Forged</title>
+    <link
+      rel="preload"
+      as="image"
+      href="/hero/orc_forge-transparent.png"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/syne-700.woff2"
+      type="font/woff2"
+      crossorigin
+    />
     <link rel="stylesheet" href="/styles/tokens.css" />
     <link rel="stylesheet" href="/styles/critical.css" />
     <link rel="stylesheet" href="/styles/main.css" />
@@ -12,16 +25,78 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <p class="site-brand">ForgeX</p>
+      <a class="site-logo" href="/">
+        <img
+          src="/brand/logo-transparent.png"
+          alt="ForgeX"
+          width="2400"
+          height="1309"
+        />
+      </a>
+      <nav class="site-nav-wrap" aria-label="Primary">
+        <ul class="site-nav site-nav--primary">
+          <!-- TODO: replace hrefs when destinations exist -->
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">API</a></li>
+        </ul>
+        <ul class="site-nav site-nav--end">
+          <!-- TODO: replace hrefs when destinations exist -->
+          <li><a href="#">Pricing</a></li>
+          <li><a class="nav-login" href="#">Login</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main id="main">
-      <!-- Sections (hero + chambers) land in later build steps -->
-      <p>ForgeX landing scaffold — content arrives in Steps 2–4.</p>
+      <section id="hero" class="hero" aria-labelledby="hero-heading">
+        <div class="hero__atmosphere" aria-hidden="true"></div>
+        <div class="hero__inner">
+          <div class="hero__copy">
+            <h1 id="hero-heading">
+              Forge your game’s backend.<br />
+              Secure &amp; scale.
+            </h1>
+            <p class="hero__support">
+              Build scalable, secure, real-time game systems in minutes with a
+              plug-and-play Unity SDK, production-ready features, and a powerful
+              dashboard.
+            </p>
+            <div class="hero__ctas">
+              <!-- TODO: replace when destination exists -->
+              <a class="btn btn--primary" href="#">Start Building</a>
+              <!-- TODO: replace when destination exists -->
+              <a class="btn btn--ghost" href="#">View API Docs</a>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <img
+              class="hero__orc"
+              src="/hero/orc_forge-transparent.png"
+              alt="Orc smith forging glowing metal on an anvil"
+              width="2400"
+              height="1310"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
-      <p>ForgeX</p>
+      <div class="site-footer__inner">
+        <p class="site-footer__brand">ForgeX</p>
+        <ul class="site-footer__links">
+          <!-- TODO: replace hrefs when destinations exist -->
+          <li><a href="#">Docs</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+        <p class="site-footer__legal">
+          &copy; ForgeX. Game backend, forged.
+        </p>
+      </div>
     </footer>
 
     <script type="module" src="/scripts/main.js"></script>

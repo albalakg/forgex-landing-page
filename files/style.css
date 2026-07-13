@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Carter One', cursive;
+}
+
+img, h1, h2, p {
+    user-select: none;
+}
+
+:root {
+    --primary-color: #56e373;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+    position: fixed;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    /* background-image: url('../docs/reference/header3.png'); */
+    background-image: url('../assets/header_bg_image.webp');
+    background-size: cover;
+    overflow-y: hidden;
+}
+
+.navbar-logo {
+    width: 10rem;
+}
+
+.navbar-menu {
+    display: flex;
+    gap: 4rem;
+    margin-left: 2rem;
+}
+
+.navbar-menu-item {
+    color: #fff;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.navbar-menu-item:hover {
+    transform: scale(1.05);
+    color: var(--primary-color);
+}
+
+.hero-top-dark-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+}
+
+.hero-left-dark-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+}
+
+.hero-content {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 5rem;
+    color: #fff;
+    text-align: left;
+}
+
+.hero-content-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content h2 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.hero-content-image {
+    position: absolute;
+    top: -3vh;
+    left: -45%;
+    margin: auto;
+    aspect-ratio: 1/1;
+    width: 100vw;
+    z-index: 0;
+    opacity: 0.2;
+}
+
+
+.hero-image {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 20;
+}
+
+/* add constant rotation animation to the image */
+.hero-content-image img {
+    animation: rotate 60s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Buttons Start */
+.main-button {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 10px 0 var(--primary-color);
+    color: #000;
+    padding: .7rem 1.2rem;
+    border-radius: .5rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.main-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px 0 var(--primary-color);
+}
+/* Buttons End */
+
+
+
+/* Layers Start */
+.navbar {
+    z-index: 100;
+}
+
+.hero-image {
+    z-index: 20;
+}
+
+.hero-top-dark-overlay {
+    z-index: 5;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-image {
+    z-index: 1;
+}
+
+.hero-content-image {
+    z-index: 0;
+}
+
+/* Layers End */
