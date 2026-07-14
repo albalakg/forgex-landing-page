@@ -26,11 +26,11 @@ img, h1, h2, p {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    position: absolute;
+    position: relative;
     top: 0;
     left: 0;
     height: 100vh;
-    width: 100vw;
+    width: 100%;
     /* background-image: url('../docs/reference/header3.png'); */
     background-image: url('../assets/header_bg_image.webp');
     background-size: cover;
@@ -44,7 +44,7 @@ img, h1, h2, p {
 .navbar-menu {
     display: flex;
     gap: 4rem;
-    margin-left: 2rem;
+    margin-left: 3rem;
 }
 
 .navbar-menu-item {
@@ -65,6 +65,15 @@ img, h1, h2, p {
     width: 100%;
     height: 50%;
     background: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+}
+
+.hero-bottom-dark-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
 }
 
 .hero-left-dark-overlay {
@@ -99,7 +108,28 @@ img, h1, h2, p {
     font-weight: 600;
     line-height: 5rem;
     margin-bottom: 1rem;
+    background: linear-gradient(
+        110deg,
+        #fff 35%,
+        rgba(255, 255, 255, 0.45) 50%,
+        #fff 65%
+    );
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 10s ease-in-out infinite;
 }
+
+@keyframes shine {
+    0%, 50% {
+        background-position: 100% 0;
+    }
+    25% {
+        background-position: 0% 0;
+    }
+}
+
 
 .hero-content h2 {
     font-size: 1.2rem;
@@ -109,12 +139,12 @@ img, h1, h2, p {
 
 .hero-content-image {
     position: absolute;
-    top: -3vh;
-    left: -45%;
+    top: 0;
+    bottom: 0;
+    left: -50%;
     margin: auto;
     aspect-ratio: 1/1;
-    width: 100vw;
-    z-index: 0;
+    width: 95vw;
     opacity: 0.2;
 }
 
@@ -125,14 +155,12 @@ img, h1, h2, p {
     right: 0;
     width: 50%;
     height: 100%;
-    z-index: 1;
 }
 
 .hero-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 20;
 }
 
 /* add constant rotation animation to the image */
@@ -149,6 +177,125 @@ img, h1, h2, p {
     }
 }
 
+
+.section {
+    min-height: 100vh;
+    width: 100%;
+}
+
+.services {
+    background-color: #000;
+    padding: 5rem;
+}
+
+.services-header {
+    margin-bottom: 2rem;
+}
+
+.services h2 {
+    color: #fff;
+    font-size: 3rem;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.services-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.services-card {
+    position: relative;
+    width: max(15vw, 300px);
+    aspect-ratio: 5/8;
+    padding-top: 3rem;
+}
+
+.services-card > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.services-card-glow {
+    z-index: 1;
+    pointer-events: none;
+    animation: card-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes card-glow {
+    0%, 100% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+.services h3 {
+    position: relative;
+    z-index: 2;
+    color: #fffc;
+    font-size: 1.2rem;
+    text-align: center;
+    margin-bottom: .5rem;
+}
+
+.services p {
+    position: relative;
+    z-index: 2;
+    width: 80%;
+    margin: auto;
+    color: #eeec;
+    font-size: .9rem;
+    text-align: center;
+    margin-top: .5rem;
+}
+
+.services-card-button {
+    position: absolute;
+    z-index: 2;
+    width: 40%;
+    font-size: .8rem !important;
+    padding: .5rem !important;
+    bottom: 7%;
+    left: 0;
+    right: 0;
+    margin: auto;
+}
+
+.services-card-asset {
+    width: 150px;
+    height: 150px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+    border-radius: 50%;
+    /* overflow: hidden; */
+    background: radial-gradient(
+        circle,
+        #56e37333 20%,
+        /* rgba(86, 227, 115, 0.08) 22%, */
+        rgba(0, 0, 0, 0.8) 70%,
+        #000 100%
+    );
+    border: 1px solid #fff7;
+    box-shadow: 0 0 10px 0 #fff5;
+    overflow: hidden;
+}
+
+.services-card-asset img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
 /* Buttons Start */
 .main-button {
     background-color: var(--primary-color);
@@ -163,9 +310,16 @@ img, h1, h2, p {
 }
 
 .main-button:hover {
-    transform: scale(1.05);
+    transform: scale(1.03);
     box-shadow: 0 0 20px 0 var(--primary-color);
 }
+
+/* add clool click animation to the main button */
+.main-button:active {
+    transform: scale(0.97);
+    box-shadow: 0 0 10px 0 var(--primary-color);
+}
+
 /* Buttons End */
 
 
@@ -175,24 +329,24 @@ img, h1, h2, p {
     z-index: 100;
 }
 
+.hero-content-text {
+    z-index: 10;
+}
+
+.hero-bottom-dark-overlay {
+    z-index: 6;
+}
+
 .hero-image {
-    z-index: 20;
+    z-index: 3;
 }
 
 .hero-top-dark-overlay {
-    z-index: 5;
-}
-
-.hero-content {
     z-index: 2;
 }
 
-.hero-image {
-    z-index: 1;
-}
-
 .hero-content-image {
-    z-index: 0;
+    z-index: 1;
 }
 
 /* Layers End */
