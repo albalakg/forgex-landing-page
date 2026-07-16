@@ -15,11 +15,19 @@ img, h1, h2, p {
 
 .navbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     padding: 10px 20px;
-    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+    width: 100%;
+    left: 0;
+    top: 0;
     position: fixed;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+    transition: background 0.35s ease;
+}
+
+.navbar.scrolled {
+    background: #000;
 }
 
 .hero {
@@ -91,7 +99,7 @@ img, h1, h2, p {
     align-items: center;
     height: 100%;
     width: 100%;
-    padding: 5rem;
+    padding: 10rem;
     color: #fff;
     text-align: left;
 }
@@ -139,7 +147,7 @@ img, h1, h2, p {
 
 .hero-content-image {
     position: absolute;
-    top: 0;
+    top: 100%;
     bottom: 0;
     left: -50%;
     margin: auto;

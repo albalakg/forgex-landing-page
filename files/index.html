@@ -64,11 +64,11 @@
             and an intuitive dashboard to manage your game.
         </h2>
         <button class="main-button">
-            START BUILDING
+            Start Building
         </button>
         </div>
         <div class="hero-image">
-          <img src="../assets/orc_forge-transparent.png" alt="hero">
+          <img id="hero-orc" src="../assets/orc_forge-transparent.png" alt="hero">
         </div>
       </div>
     </div>
@@ -145,7 +145,7 @@
                 <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
                 <h3>Entity Support</h3>
                 <div class="services-card-asset">
-                    <img src="../assets/orc_leaderboards-transparent.webp" alt="leaderboard">
+                    <img src="../assets/orc_entity-transparent.webp" alt="leaderboard">
                 </div>
                 <p>Leaderboards system with rankings, scores, tournaments and more.</p>
                 <button class="services-card-button main-button">
@@ -169,7 +169,7 @@
                 <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
                 <h3>Real Live Updates</h3>
                 <div class="services-card-asset">
-                    <img src="../assets/orc_leaderboards-transparent.webp" alt="leaderboard">
+                    <img src="../assets/orc_real_live_updates-transparent.webp" alt="leaderboard">
                 </div>
                 <p>Leaderboards system with rankings, scores, tournaments and more.</p>
                 <button class="services-card-button main-button">
@@ -178,5 +178,64 @@
             </div>
         </div>
     </section>
+    <script>
+      (function () {
+        const hero = document.getElementById('home');
+        const navbar = document.querySelector('.navbar');
+        const orc = document.getElementById('hero-orc');
+        if (!hero) return;
+
+        function updateNavbarBg() {
+          if (!navbar) return;
+          const heroBottom = hero.getBoundingClientRect().bottom;
+          navbar.classList.toggle('scrolled', heroBottom <= 0);
+        }
+
+        window.addEventListener('scroll', updateNavbarBg, { passive: true });
+        updateNavbarBg();
+
+        if (!orc) return;
+
+        const MAX_ROTATE_X = 14;
+        const MAX_ROTATE_Y = 10;
+        const MAX_TRANSLATE_Y = 18;
+
+        let raf = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        function applyTilt() {
+          raf = 0;
+          // rotateX only positive = tip toward bottom (never up past default)
+          const rotateX = targetY * MAX_ROTATE_X;
+          const rotateY = targetX * MAX_ROTATE_Y;
+          const translateY = targetY * MAX_TRANSLATE_Y;
+
+          orc.style.transform =
+            'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(' + translateY + 'px)';
+        }
+
+        function onMove(e) {
+          const rect = hero.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+          // Horizontal: left/right. Vertical: only below center pushes down (never up).
+          targetX = Math.max(-1, Math.min(1, nx));
+          targetY = Math.max(0, Math.min(1, ny));
+
+          if (!raf) raf = requestAnimationFrame(applyTilt);
+        }
+
+        function onLeave() {
+          targetX = 0;
+          targetY = 0;
+          if (!raf) raf = requestAnimationFrame(applyTilt);
+        }
+
+        hero.addEventListener('mousemove', onMove);
+        hero.addEventListener('mouseleave', onLeave);
+      })();
+    </script>
   </body>
 </html>
