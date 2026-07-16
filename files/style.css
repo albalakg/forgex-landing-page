@@ -39,10 +39,27 @@ img, h1, h2, p {
     left: 0;
     height: 100vh;
     width: 100%;
+    background-color: #000;
     /* background-image: url('../docs/reference/header3.png'); */
     background-image: url('../assets/header_bg_image.webp');
     background-size: cover;
+    background-position: center;
     overflow-y: hidden;
+}
+
+.hero-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 1.2s ease;
+}
+
+.hero.hero-video-ready .hero-bg-video {
+    opacity: 1;
 }
 
 .navbar-logo {
@@ -197,14 +214,39 @@ img, h1, h2, p {
 }
 
 .services-header {
+    position: relative;
     margin-bottom: 2rem;
+    text-align: center;
+}
+
+.services-header-shadow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -55%) rotate(-6deg);
+    font-size: clamp(4.5rem, 12vw, 9rem);
+    line-height: 1;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.12);
+    opacity: 0.55;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
 }
 
 .services h2 {
+    position: relative;
+    z-index: 1;
     color: #fff;
     font-size: 3rem;
     text-align: center;
     margin-bottom: 0;
+}
+
+.services-header p {
+    position: relative;
+    z-index: 1;
 }
 
 .services-grid {
@@ -355,6 +397,10 @@ img, h1, h2, p {
 
 .hero-content-image {
     z-index: 1;
+}
+
+.hero-bg-video {
+    z-index: 0;
 }
 
 /* Layers End */

@@ -43,6 +43,16 @@
     </navbar>
 
     <div id="home" class="hero">
+      <video
+        id="hero-bg-video"
+        class="hero-bg-video"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="../assets/header_bg_image.webp"
+        aria-hidden="true"
+      ></video>
       <div class="hero-top-dark-overlay"></div>
       <div class="hero-bottom-dark-overlay"></div>
       <div class="hero-left-dark-overlay"></div>
@@ -75,6 +85,7 @@
     
     <section id="services" class="section services">
         <div class="services-header">
+            <span class="services-header-shadow" aria-hidden="true">Our Services</span>
             <h2>Our Services</h2>
             <p>We offer a wide range of services to help you build your game</p>
         </div>
@@ -183,6 +194,7 @@
         const hero = document.getElementById('home');
         const navbar = document.querySelector('.navbar');
         const orc = document.getElementById('hero-orc');
+        const heroVideo = document.getElementById('hero-bg-video');
         if (!hero) return;
 
         function updateNavbarBg() {
@@ -193,6 +205,60 @@
 
         window.addEventListener('scroll', updateNavbarBg, { passive: true });
         updateNavbarBg();
+
+        function loadHeroVideo() {
+          if (!heroVideo) return;
+
+          heroVideo.src = '../assets/header_bg_video.mp4';
+          heroVideo.load();
+
+          function showVideo() {
+            hero.classList.add('hero-video-ready');
+          }
+
+          function revealWhenFramed() {
+            // Wait until a real frame is painted before crossfading,
+            // so we never fade in an empty/black video buffer.
+            if (typeof heroVideo.requestVideoFrameCallback === 'function') {
+              heroVideo.requestVideoFrameCallback(function () {
+                showVideo();
+              });
+              return;
+            }
+
+            if (heroVideo.readyState >= 2 && heroVideo.currentTime > 0) {
+              showVideo();
+              return;
+            }
+
+            heroVideo.addEventListener('playing', function onPlaying() {
+              heroVideo.removeEventListener('playing', onPlaying);
+              requestAnimationFrame(function () {
+                requestAnimationFrame(showVideo);
+              });
+            });
+          }
+
+          const revealVideo = function () {
+            heroVideo.play().then(function () {
+              revealWhenFramed();
+            }).catch(function () {
+              // Autoplay blocked or failed — keep the static image.
+            });
+          };
+
+          if (heroVideo.readyState >= 3) {
+            revealVideo();
+          } else {
+            heroVideo.addEventListener('canplaythrough', revealVideo, { once: true });
+          }
+        }
+
+        if (document.readyState === 'complete') {
+          loadHeroVideo();
+        } else {
+          window.addEventListener('load', loadHeroVideo);
+        }
 
         if (!orc) return;
 
