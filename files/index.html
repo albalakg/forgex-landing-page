@@ -20,21 +20,21 @@
   </head>
   <body>
     <navbar class="navbar">
-      <div class="navbar-logo">
+      <a href="#home" class="navbar-logo">
         <img src="../assets/simple-logo-transparent.png" alt="logo" />
-      </div>
+      </a>
       <div class="navbar-menu">
         <div class="navbar-menu-item">
-          <a href="#">SERVICES</a>
+          <a href="#services">SERVICES</a>
         </div>
         <div class="navbar-menu-item">
-          <a href="#">ABOUT</a>
+          <a href="#about">ABOUT</a>
         </div>
         <div class="navbar-menu-item">
-          <a href="#">PRICING</a>
+          <a href="#pricing">PRICING</a>
         </div>
         <div class="navbar-menu-item">
-          <a href="#">CONTACT</a>
+          <a href="#contact">CONTACT</a>
         </div>
         <div class="navbar-menu-item">
           <a href="#">DOCS</a>
@@ -50,7 +50,6 @@
         loop
         playsinline
         preload="none"
-        poster="../assets/header_bg_image.webp"
         aria-hidden="true"
       ></video>
       <div class="hero-top-dark-overlay"></div>
@@ -58,249 +57,373 @@
       <div class="hero-left-dark-overlay"></div>
       <div class="hero-content">
         <div class="hero-content-image">
-          <img src="../assets/spell_ring_transparent.png" alt="spell ring">
+          <img src="../assets/spell_ring_transparent.png" alt="spell ring" />
         </div>
         <div class="hero-content-text">
           <h1>
             FORGE YOUR
-            <br>
+            <br />
             GAME'S BACKEND
-        </h1>
-        <h2>
-            Build scaleable, secure, teal-time game systems in minutes with a plug and play solution.
-            <br>
+          </h1>
+          <h2>
+            Build scaleable, secure, teal-time game systems in minutes with a
+            plug and play solution.
+            <br />
             With SDK & API that provides you with everything you need
-            <br>
+            <br />
             and an intuitive dashboard to manage your game.
-        </h2>
-        <button class="main-button">
-            Start Building
-        </button>
+          </h2>
+          <button class="main-button">Start Building</button>
         </div>
         <div class="hero-image">
-          <img id="hero-orc" src="../assets/orc_forge-transparent.png" alt="hero">
+          <img
+            id="hero-orc"
+            src="../assets/orc_forge-transparent.png"
+            alt="hero"
+          />
         </div>
       </div>
     </div>
-    
-    <section id="services" class="section services">
-        <div class="services-header">
-            <span class="services-header-shadow" aria-hidden="true">Our Services</span>
-            <h2>Our Services</h2>
-            <p>We offer a wide range of services to help you build your game</p>
-        </div>
 
-        <div class="services-grid">
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Leaderboards</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_leaderboards-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Authentication</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_auth-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Storage</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_storage-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Analytics</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_analytics-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Economy</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_economy-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Entity Support</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_entity-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Management System</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_leaderboards-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
-            <div class="services-card">
-                <img src="../assets/service_card.webp" alt="service card">
-                <img class="services-card-glow" src="../assets/service_card_lighted.webp" alt="">
-                <h3>Real Live Updates</h3>
-                <div class="services-card-asset">
-                    <img src="../assets/orc_real_live_updates-transparent.webp" alt="leaderboard">
-                </div>
-                <p>Leaderboards system with rankings, scores, tournaments and more.</p>
-                <button class="services-card-button main-button">
-                    LEARN MORE
-                </button>
-            </div>
+    <section id="services" class="section services">
+      <div class="services-header">
+        <h2>Our Services</h2>
+        <p>We offer a wide range of services to help you build your game</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Leaderboards</h3>
+          <div class="services-card-asset">
+            <img
+              src="../assets/orc_leaderboards-transparent.webp"
+              alt="leaderboard"
+            />
+          </div>
+          <p>
+            Leaderboards system with rankings, scores, tournaments and more.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
         </div>
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Authentication</h3>
+          <div class="services-card-asset">
+            <img src="../assets/orc_auth-transparent.webp" alt="leaderboard" />
+          </div>
+          <p>
+            Secure player login with guest accounts, social auth, and session
+            management.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
+        </div>
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Storage</h3>
+          <div class="services-card-asset">
+            <img
+              src="../assets/orc_storage-transparent.webp"
+              alt="leaderboard"
+            />
+          </div>
+          <p>
+            Cloud save and sync for player data, inventories, and game progress.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
+        </div>
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Analytics</h3>
+          <div class="services-card-asset">
+            <img
+              src="../assets/orc_analytics-transparent.webp"
+              alt="leaderboard"
+            />
+          </div>
+          <p>
+            Track player behavior, retention, and game events with live
+            insights.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
+        </div>
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Economy</h3>
+          <div class="services-card-asset">
+            <img
+              src="../assets/orc_economy-transparent.webp"
+              alt="leaderboard"
+            />
+          </div>
+          <p>
+            Manage currencies, shops, purchases, and in-game rewards at scale.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
+        </div>
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Entity Support</h3>
+          <div class="services-card-asset">
+            <img
+              src="../assets/orc_entity-transparent.webp"
+              alt="leaderboard"
+            />
+          </div>
+          <p>
+            Define and sync custom game entities with flexible schemas and
+            rules.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
+        </div>
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Management System</h3>
+          <div class="services-card-asset">
+            <img
+              src="../assets/orc_management-transparent.webp"
+              alt="leaderboard"
+            />
+          </div>
+          <p>
+            Control your game from a cool designed dashboard.<br />Things as
+            configs, players, tools and more.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
+        </div>
+        <div class="services-card">
+          <img src="../assets/service_card.webp" alt="service card" />
+          <img
+            class="services-card-glow"
+            src="../assets/service_card_lighted.webp"
+            alt=""
+          />
+          <h3>Real Live Updates</h3>
+          <div class="services-card-asset">
+            <img
+              src="../assets/orc_real_live_updates-transparent.webp"
+              alt="leaderboard"
+            />
+          </div>
+          <p>
+            Push real-time changes to players with live sync across devices.
+          </p>
+          <button class="services-card-button main-button">LEARN MORE</button>
+        </div>
+      </div>
+      <!-- potion imgae -->
+      <div class="services-potion-image">
+        <img src="../assets/potion.webp" alt="potion image" />
+      </div>
     </section>
+    <section id="about" class="section about">
+      <img class="about-bg-image" src="../assets/about_bg.png" alt="about bg image" />
+      <div class="about-content-overlay"></div>
+      <div class="about-content-overlay-2"></div>
+      <div class="about-content">
+        <img class="about-scroll-image" src="../assets/scroll.png" alt="scroll image" />
+        <div class="about-content-text" id="about-scroll-text" aria-live="polite">
+          <h3 data-type-text="Hello there adventurer!"></h3>
+          <p data-type-text="Welcome to the world of Forge, the ultimate platform for building and scaling your game backend."></p>
+          <p data-type-text="Our platform provides you with everything you need to build and scale your game backend."></p>
+          <p data-type-text="We are here to provide you the best experience with our platform in your journey."></p>
+          <p data-type-text="Hope you will enjoy your journey with ForgeX."></p>
+        </div>
+      </div>
+    </section>
+    <section id="pricing" class="section pricing">
+    
+    </section>
+
+    <footer id="contact" class="footer">
+      <img class="footer-bg-image" src="../assets/footer_bg.webp" alt="footer bg image" />
+      <div class="footer-content">
+        <div class="footer-main">
+          <img
+            class="footer-logo"
+            src="../assets/simple-logo-transparent.png"
+            alt="ForgeX"
+          />
+          <h2 class="footer-headline">Ready to forge your backend?</h2>
+          <p class="footer-tagline">
+            Focus on your game, we'll handle the backend.
+            <br>
+            Start building your game backend with ForgeX today.
+          </p>
+          <div class="footer-actions">
+            <a class="main-button footer-cta" href="#home">Start Building</a>
+            <!-- <a class="footer-email" href="mailto:hello@forgex.dev"
+              >hello@forgex.dev</a
+            > -->
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <div class="footer-link-col">
+          <h3>Explore</h3>
+          <a href="#services">Services</a>
+          <a href="#about">About</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+        <div class="footer-link-col">
+          <h3>Resources</h3>
+          <a href="#">Docs</a>
+          <a href="mailto:hello@forgex.dev">Contact</a>
+          <a href="#home">Home</a>
+        </div>
+        <div class="footer-link-col">
+          <h3>Connect</h3>
+          <a href="#" aria-label="Discord">Discord</a>
+          <a href="#" aria-label="X">X</a>
+          <a href="#" aria-label="GitHub">GitHub</a>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p class="footer-copy">&copy; 2026 ForgeX. All rights reserved.</p>
+      </div>
+    </footer>
+
     <script>
       (function () {
-        const hero = document.getElementById('home');
-        const navbar = document.querySelector('.navbar');
-        const orc = document.getElementById('hero-orc');
-        const heroVideo = document.getElementById('hero-bg-video');
+        const hero = document.getElementById("home");
+        const navbar = document.querySelector(".navbar");
+        const heroVideo = document.getElementById("hero-bg-video");
         if (!hero) return;
 
         function updateNavbarBg() {
           if (!navbar) return;
           const heroBottom = hero.getBoundingClientRect().bottom;
-          navbar.classList.toggle('scrolled', heroBottom <= 0);
+          navbar.classList.toggle("scrolled", heroBottom <= 0);
         }
 
-        window.addEventListener('scroll', updateNavbarBg, { passive: true });
+        window.addEventListener("scroll", updateNavbarBg, { passive: true });
         updateNavbarBg();
 
         function loadHeroVideo() {
           if (!heroVideo) return;
 
-          heroVideo.src = '../assets/header_bg_video.mp4';
+          heroVideo.src = "../assets/header_bg_video.mp4";
           heroVideo.load();
 
-          function showVideo() {
-            hero.classList.add('hero-video-ready');
-          }
-
-          function revealWhenFramed() {
-            // Wait until a real frame is painted before crossfading,
-            // so we never fade in an empty/black video buffer.
-            if (typeof heroVideo.requestVideoFrameCallback === 'function') {
-              heroVideo.requestVideoFrameCallback(function () {
-                showVideo();
-              });
-              return;
-            }
-
-            if (heroVideo.readyState >= 2 && heroVideo.currentTime > 0) {
-              showVideo();
-              return;
-            }
-
-            heroVideo.addEventListener('playing', function onPlaying() {
-              heroVideo.removeEventListener('playing', onPlaying);
-              requestAnimationFrame(function () {
-                requestAnimationFrame(showVideo);
-              });
-            });
-          }
-
           const revealVideo = function () {
-            heroVideo.play().then(function () {
-              revealWhenFramed();
-            }).catch(function () {
-              // Autoplay blocked or failed — keep the static image.
-            });
+            heroVideo
+              .play()
+              .then(function () {
+                hero.classList.add("hero-video-ready");
+              })
+              .catch(function () {
+                // Autoplay blocked or failed — keep the static image.
+              });
           };
 
           if (heroVideo.readyState >= 3) {
             revealVideo();
           } else {
-            heroVideo.addEventListener('canplaythrough', revealVideo, { once: true });
+            heroVideo.addEventListener("canplaythrough", revealVideo, {
+              once: true,
+            });
           }
         }
 
-        if (document.readyState === 'complete') {
+        if (document.readyState === "complete") {
           loadHeroVideo();
         } else {
-          window.addEventListener('load', loadHeroVideo);
+          window.addEventListener("load", loadHeroVideo);
+        }
+      })();
+
+      (function () {
+        const container = document.getElementById("about-scroll-text");
+        if (!container) return;
+
+        const blocks = Array.from(
+          container.querySelectorAll("[data-type-text]")
+        );
+        if (!blocks.length) return;
+
+        const CHAR_MS = 18;
+        const PARAGRAPH_PAUSE_MS = 420;
+        const START_DELAY_MS = 200;
+
+        function sleep(ms) {
+          return new Promise(function (resolve) {
+            setTimeout(resolve, ms);
+          });
         }
 
-        if (!orc) return;
+        async function typeBlock(el) {
+          const text = el.getAttribute("data-type-text") || "";
+          el.textContent = "";
+          el.classList.add("about-type-cursor");
 
-        const MAX_ROTATE_X = 14;
-        const MAX_ROTATE_Y = 10;
-        const MAX_TRANSLATE_Y = 18;
+          for (let i = 0; i < text.length; i++) {
+            el.textContent += text[i];
+            await sleep(CHAR_MS);
+          }
 
-        let raf = 0;
-        let targetX = 0;
-        let targetY = 0;
-
-        function applyTilt() {
-          raf = 0;
-          // rotateX only positive = tip toward bottom (never up past default)
-          const rotateX = targetY * MAX_ROTATE_X;
-          const rotateY = targetX * MAX_ROTATE_Y;
-          const translateY = targetY * MAX_TRANSLATE_Y;
-
-          orc.style.transform =
-            'rotateX(' + rotateX + 'deg) rotateY(' + rotateY + 'deg) translateY(' + translateY + 'px)';
+          el.classList.remove("about-type-cursor");
         }
 
-        function onMove(e) {
-          const rect = hero.getBoundingClientRect();
-          const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-          const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+        async function runTyping() {
+          await sleep(START_DELAY_MS);
 
-          // Horizontal: left/right. Vertical: only below center pushes down (never up).
-          targetX = Math.max(-1, Math.min(1, nx));
-          targetY = Math.max(0, Math.min(1, ny));
-
-          if (!raf) raf = requestAnimationFrame(applyTilt);
+          for (let i = 0; i < blocks.length; i++) {
+            await typeBlock(blocks[i]);
+            if (i < blocks.length - 1) {
+              await sleep(PARAGRAPH_PAUSE_MS);
+            }
+          }
         }
 
-        function onLeave() {
-          targetX = 0;
-          targetY = 0;
-          if (!raf) raf = requestAnimationFrame(applyTilt);
-        }
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              observer.disconnect();
+              runTyping();
+            });
+          },
+          { threshold: 0.35 }
+        );
 
-        hero.addEventListener('mousemove', onMove);
-        hero.addEventListener('mouseleave', onLeave);
+        observer.observe(container);
       })();
     </script>
   </body>
