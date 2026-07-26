@@ -30,15 +30,15 @@
         <div class="navbar-menu-item">
           <a href="#about">ABOUT</a>
         </div>
-        <div class="navbar-menu-item">
+        <!-- <div class="navbar-menu-item">
           <a href="#pricing">PRICING</a>
-        </div>
+        </div> -->
         <div class="navbar-menu-item">
           <a href="#contact">CONTACT</a>
         </div>
-        <div class="navbar-menu-item">
+        <!-- <div class="navbar-menu-item">
           <a href="#">DOCS</a>
-        </div>
+        </div> -->
       </div>
     </navbar>
 
@@ -266,11 +266,30 @@
         </div>
       </div>
     </section>
-    <section id="pricing" class="section pricing">
-    
+
+    <section id="contact" class="section contact">
+      <img class="contact-bg-image" src="../assets/contact.png" alt="contact bg image" />
+      <div class="contact-content">
+        <div class="contact-content-left">
+          <h2>Contact Us</h2>
+          <p>We are here to help you with your game backend. 
+            <br>
+            Please contact us for any questions or support.</p>
+          <form>
+            <input type="text" placeholder="Name" />
+            <input type="email" placeholder="Email" />
+            <textarea placeholder="Message"></textarea>
+            <button class="main-button" type="submit">Send</button>
+
+          </form>
+        </div>
+        <div class="contact-content-right">
+          <!-- <img src="../assets/orc_contact-transparent.png" alt="contact orc" /> -->
+        </div>
+      </div>
     </section>
 
-    <footer id="contact" class="footer">
+    <footer id="footer" class="footer">
       <img class="footer-bg-image" src="../assets/footer_bg.webp" alt="footer bg image" />
       <div class="footer-content">
         <div class="footer-main">
@@ -299,11 +318,11 @@
           <h3>Explore</h3>
           <a href="#services">Services</a>
           <a href="#about">About</a>
-          <a href="#pricing">Pricing</a>
+          <!-- <a href="#pricing">Pricing</a> -->
         </div>
         <div class="footer-link-col">
           <h3>Resources</h3>
-          <a href="#">Docs</a>
+          <!-- <a href="#">Docs</a> -->
           <a href="mailto:hello@forgex.dev">Contact</a>
           <a href="#home">Home</a>
         </div>
@@ -378,7 +397,7 @@
         );
         if (!blocks.length) return;
 
-        const CHAR_MS = 18;
+        const CHAR_MS = 25;
         const PARAGRAPH_PAUSE_MS = 420;
         const START_DELAY_MS = 200;
 
