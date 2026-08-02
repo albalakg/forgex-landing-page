@@ -80,6 +80,14 @@
     z-index: 100;
 }
 
+.service-modal-backdrop {
+    z-index: 200;
+}
+
+.service-modal {
+    z-index: 210;
+}
+
 .hero-content-text {
     z-index: 10;
 }
@@ -862,6 +870,261 @@ img, h1, h2, p {
 .footer-copy {
     color: #fff8;
     font-size: 0.9rem;
+}
+
+/* Service drawer (centered modal) */
+.service-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 0.4s ease,
+        visibility 0.4s ease;
+}
+
+.service-modal-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.service-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 1000px;
+    max-width: 90vw;
+    height: 800px;
+    max-height: 90vh;
+    padding: 3rem;
+    background: #000;
+    /* background:
+        linear-gradient(180deg, rgba(20, 40, 24, 0.55) 0%, rgba(0, 0, 0, 0) 28%),
+        linear-gradient(165deg, #0c120e 0%, #050705 55%, #000 100%); */
+    border: 1px solid rgba(219, 253, 226, 0.22);
+    border-radius: 3rem;
+    box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(0, 0, 0, 0.35);
+    transform: translate(-50%, -42%) scale(0.92);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.35s ease,
+        visibility 0.45s;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.service-modal.is-open {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.service-modal.is-open .service-modal-panel:not([hidden]) {
+    animation: service-modal-content-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes service-modal-content-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.service-modal-close {
+    position: absolute;
+    top: 1.85rem;
+    right: 1.85rem;
+    z-index: 2;
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    color: #e8ffe9;
+    font-size: 3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: scale 0.2s ease;
+}
+
+.service-modal-close:hover {
+    scale: 1.1;
+}
+
+.service-modal-close:focus-visible {
+    outline: 2px solid rgba(86, 227, 115, 0.65);
+    outline-offset: 2px;
+}
+
+.service-modal-scroll {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-right: -2.5rem;
+}
+
+/* designed scrollbar */
+
+.service-modal-scroll::-webkit-scrollbar {
+    width: 8px;
+}
+
+.service-modal-scroll::-webkit-scrollbar-track {
+    background: #000;
+}
+
+.service-modal-scroll::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.service-modal-scroll::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.service-modal-scroll::-webkit-scrollbar-corner {
+    background: #000;
+}
+
+.service-modal-scroll::-webkit-scrollbar-button {
+    background: #000;
+}
+
+
+.service-modal-panel[hidden] {
+    display: none;
+}
+
+.service-modal-hero-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.service-modal-hero {
+    display: block;
+    width: 50%;
+    min-width: 100px;
+    max-width: 400px;
+    min-height: 100px;
+    max-height: 250px;
+    margin: 0 auto 1.25rem;
+    object-fit: contain;
+    object-position: top;
+    border-radius: 2rem;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+
+.service-modal-hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), transparent);
+}
+
+.service-modal h2 {
+    color: #fff;
+    font-size: 2rem;
+    text-align: center;
+    margin: 0 0 1rem;
+    line-height: 1.15;
+    padding: 0 1.5rem;
+}
+
+.service-modal-body {
+    color: rgba(238, 238, 204, 0.88);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    padding: 0 2rem 2.25rem;
+    overflow-y: auto;
+    max-height: 50%;
+    margin-right: 2rem;
+}
+
+.service-modal-body p {
+    margin: 0 0 1rem;
+}
+
+.service-modal-body p:last-child {
+    margin-bottom: 0;
+}
+
+.service-modal-body img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 1.25rem 0;
+    object-fit: contain;
+}
+
+body.service-modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .service-modal {
+        width: min(94vw, 100%);
+        max-height: min(90vh, 900px);
+        border-radius: 1.1rem;
+    }
+
+    .service-modal-scroll {
+        padding: 0;
+    }
+
+    .service-modal h2 {
+        font-size: 1.55rem;
+    }
+
+    .service-modal-body {
+        padding: 0 1.35rem 1.75rem;
+        font-size: 1rem;
+    }
+
+    .service-modal-hero {
+        max-height: min(36vh, 280px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-modal-backdrop {
+        transition: opacity 0.15s ease, visibility 0.15s ease;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .service-modal {
+        transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+
+    .service-modal:not(.is-open),
+    .service-modal.is-open {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    .service-modal.is-open .service-modal-panel:not([hidden]) {
+        animation: none;
+    }
 }
 
 
