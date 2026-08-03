@@ -71,6 +71,44 @@
         filter 0.08s ease;
 }
 
+
+/* .secondary-button {
+    --btn-lift: 0px;
+    position: relative;
+    display: inline-block;
+    color: #fff;
+    padding: .75rem 1.4rem;
+    border: 1px solid #fff;
+    border-radius: .7rem;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    outline: none;
+    transform: translate3d(0, var(--btn-lift), 0);
+    transition:
+        transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.22s ease,
+        filter 0.22s ease;
+    will-change: transform, box-shadow;
+}
+
+.secondary-button:hover {
+    --btn-lift: -2px;
+    filter: saturate(1.05) brightness(1.03);
+}
+
+.secondary-button:active {
+    --btn-lift: 3px;
+    filter: brightness(0.97);
+    transition:
+        transform 0.08s cubic-bezier(0.2, 0, 0.2, 1),
+        box-shadow 0.08s cubic-bezier(0.2, 0, 0.2, 1),
+        filter 0.08s ease;
+} */
+
 /* Buttons End */
 
 
@@ -199,6 +237,11 @@ img, h1, h2, p {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.8s ease;
+}
+
+.hero-actions {
+    gap: 2rem;
+    display: flex;
 }
 
 .hero.hero-video-ready .hero-bg-video {
@@ -687,10 +730,76 @@ img, h1, h2, p {
     align-items: center;
 }
 
-.contact-content-right img {
+.portal-gate {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.portal-gate-video {
+    position: absolute;
+    left: 34%;
+    top: 17%;
+    width: 30%;
+    height: 75%;
+    object-fit: cover;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+}
+
+.portal-gate img {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
+}
+
+.portal-gate img.portal-gate-lighten {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    animation: portal-gate-pulse 4.5s ease-in-out infinite;
+}
+
+@keyframes portal-gate-pulse {
+    0%,
+    8% {
+        opacity: 0;
+    }
+    14% {
+        opacity: 1;
+    }
+    22% {
+        opacity: 0;
+    }
+    28% {
+        opacity: 0;
+    }
+    34% {
+        opacity: 1;
+    }
+    42% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.portal-gate-overlay {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 60%;
+    z-index: 2;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3), transparent);
 }
 
 .contact-content h2 {
@@ -906,11 +1015,12 @@ img, h1, h2, p {
     /* background:
         linear-gradient(180deg, rgba(20, 40, 24, 0.55) 0%, rgba(0, 0, 0, 0) 28%),
         linear-gradient(165deg, #0c120e 0%, #050705 55%, #000 100%); */
-    border: 1px solid rgba(219, 253, 226, 0.22);
+    border: 1px solid rgba(219, 253, 226, 0.05);
     border-radius: 3rem;
     box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.55),
-        0 0 0 1px rgba(0, 0, 0, 0.35);
+        inset 0 -10px 1px 1px rgba(219, 253, 226, 0.05),
+        0 28px 80px rgba(0, 0, 0, 1),
+        0 0 0 1px rgba(0, 0, 0, 1);
     transform: translate(-50%, -42%) scale(0.92);
     opacity: 0;
     visibility: hidden;
@@ -978,6 +1088,18 @@ img, h1, h2, p {
     overflow-y: auto;
     overscroll-behavior: contain;
     margin-right: -2.5rem;
+    padding-bottom: 10%;
+}
+
+.service-modal-scroll-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.9), transparent);
+    user-select: none;
+    pointer-events: none;
 }
 
 /* designed scrollbar */
@@ -991,12 +1113,12 @@ img, h1, h2, p {
 }
 
 .service-modal-scroll::-webkit-scrollbar-thumb {
-    background: #444;
+    background: rgb(238, 238, 204, 0.5);
     border-radius: 4px;
 }
 
 .service-modal-scroll::-webkit-scrollbar-thumb:hover {
-    background: #555;
+    background: rgb(238, 238, 204, 0.7);
 }
 
 .service-modal-scroll::-webkit-scrollbar-corner {
@@ -1055,8 +1177,6 @@ img, h1, h2, p {
     font-size: 1.05rem;
     line-height: 1.55;
     padding: 0 2rem 2.25rem;
-    overflow-y: auto;
-    max-height: 50%;
     margin-right: 2rem;
 }
 
@@ -1064,8 +1184,79 @@ img, h1, h2, p {
     margin: 0 0 1rem;
 }
 
-.service-modal-body p:last-child {
-    margin-bottom: 0;
+.service-modal-features {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+}
+
+.service-modal-features li {
+    position: relative;
+    padding-left: 1.15rem;
+    color: rgba(232, 255, 233, 0.9);
+}
+
+.service-modal-features li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: #56e373;
+    box-shadow: 0 0 0 2px rgba(86, 227, 115, 0.18);
+}
+
+.service-modal-media {
+    margin: 1.35rem 0 1.6rem;
+}
+
+.service-modal-media figcaption {
+    margin-top: 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.4;
+    color: rgba(238, 238, 204, 0.62);
+}
+
+.service-modal-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 220px;
+    padding: 1.5rem;
+    border: 1.5px dashed rgba(86, 227, 115, 0.35);
+    border-radius: 1rem;
+    background:
+        linear-gradient(180deg, rgba(20, 40, 24, 0.45) 0%, rgba(0, 0, 0, 0.35) 100%),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(86, 227, 115, 0.04) 0,
+            rgba(86, 227, 115, 0.04) 8px,
+            transparent 8px,
+            transparent 16px
+        );
+    text-align: center;
+}
+
+.service-modal-placeholder-label {
+    color: #79f095;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.service-modal-placeholder-hint {
+    max-width: 22rem;
+    color: rgba(238, 238, 204, 0.72);
+    font-size: 0.98rem;
+    line-height: 1.4;
 }
 
 .service-modal-body img {
@@ -1073,7 +1264,8 @@ img, h1, h2, p {
     width: 100%;
     max-width: 100%;
     height: auto;
-    margin: 1.25rem 0;
+    margin: 0;
+    border-radius: 1rem;
     object-fit: contain;
 }
 
@@ -1099,6 +1291,12 @@ body.service-modal-open {
     .service-modal-body {
         padding: 0 1.35rem 1.75rem;
         font-size: 1rem;
+        margin-right: 0;
+    }
+
+    .service-modal-placeholder {
+        min-height: 160px;
+        padding: 1.15rem;
     }
 
     .service-modal-hero {

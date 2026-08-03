@@ -34,7 +34,7 @@
           <a href="#pricing">PRICING</a>
         </div> -->
         <div class="navbar-menu-item">
-          <a href="#contact">CONTACT</a>
+          <a href="#wishlist">WISHLIST</a>
         </div>
         <!-- <div class="navbar-menu-item">
           <a href="#">DOCS</a>
@@ -73,7 +73,7 @@
             <br />
             and an intuitive dashboard to manage your game.
           </h2>
-          <button class="main-button">Start Building</button>
+          <a href="#wishlist" class="main-button">Start Building</a>
         </div>
         <div class="hero-image">
           <img
@@ -326,44 +326,66 @@
           id="about-scroll-text"
           aria-live="polite"
         >
-          <h3 data-type-text="Hello there adventurer!"></h3>
+          <h3 data-type-text="Hello Game Developer!"></h3>
           <p
-            data-type-text="Welcome to the world of Forge, the ultimate platform for building and scaling your game backend."
+            data-type-text="Welcome to ForgeX, the ultimate platform for building and scaling your game backend."
           ></p>
           <p
-            data-type-text="Our platform provides you with everything you need to build and scale your game backend."
+            data-type-text="Our platform provides you with everything you need to build your game's backend without the knowledge of how to build it."
           ></p>
           <p
             data-type-text="We are here to provide you the best experience with our platform in your journey."
           ></p>
-          <p data-type-text="Hope you will enjoy your journey with ForgeX."></p>
+          <p data-type-text="Thanks, ForgeX Team"></p>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section contact">
-      <img
+    <section id="wishlist" class="section contact">
+      <!-- <img
         class="contact-bg-image"
         src="../assets/contact.png"
-        alt="contact bg image"
-      />
+        alt="wishlist bg image"
+      /> -->
       <div class="contact-content">
         <div class="contact-content-left">
-          <h2>Contact Us</h2>
+          <h2>Join the Wishlist</h2>
           <p>
-            We are here to help you with your game backend.
+            Be first in line when ForgeX launches.
             <br />
-            Please contact us for any questions or support.
+            Drop your email and we'll notify you when early access opens —
+            plus exclusive updates as we forge the platform.
           </p>
           <form>
-            <input type="text" placeholder="Name" />
-            <input type="email" placeholder="Email" />
-            <textarea placeholder="Message"></textarea>
+            <input type="email" name="email" placeholder="Email" required />
             <button class="main-button" type="submit">Send</button>
           </form>
         </div>
         <div class="contact-content-right">
-          <!-- <img src="../assets/orc_contact-transparent.png" alt="contact orc" /> -->
+          <div class="portal-gate">
+            <video
+              class="portal-gate-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              aria-hidden="true"
+              onloadedmetadata="this.playbackRate = 0.5"
+            >
+              <source
+                src="../assets/i_want_a_video_of_only_the_sph.mp4"
+                type="video/mp4"
+              />
+            </video>
+            <img src="../assets/portal-gate.webp" alt="Portal Gate" />
+            <img
+              class="portal-gate-lighten"
+              src="../assets/portal-gate-lighten.webp"
+              alt=""
+              aria-hidden="true"
+            />
+            <div class="portal-gate-overlay"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -406,7 +428,7 @@
         <div class="footer-link-col">
           <h3>Resources</h3>
           <!-- <a href="#">Docs</a> -->
-          <a href="mailto:hello@forgex.dev">Contact</a>
+          <a href="#wishlist">Wishlist</a>
           <a href="#home">Home</a>
         </div>
         <div class="footer-link-col">
@@ -456,9 +478,49 @@
           <h2 id="service-modal-title-leaderboards">Leaderboards</h2>
           <div class="service-modal-body">
             <p>
-              Leaderboards system with rankings, scores, tournaments and more.
+              Rank players, power seasons, and run competitive events without
+              building ranking infrastructure from scratch. ForgeX Leaderboards
+              handles scores, ties, resets, and live placement updates so your
+              game can focus on the competition itself.
             </p>
-            <!-- optional: <img src="..." alt="..." /> -->
+            <ul class="service-modal-features">
+              <li>Global, friends, and regional rankings</li>
+              <li>Seasonal boards with automatic resets</li>
+              <li>Tournaments, brackets, and prize placement</li>
+              <li>Realtime rank updates as scores come in</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with leaderboards dashboard image</span
+                >
+              </div>
+              <figcaption>
+                Configure boards, seasons, and scoring rules from the CMS.
+              </figcaption>
+            </figure>
+            <p>
+              Use the dashboard to create boards, tune scoring rules, and
+              monitor active seasons. In-game, players see their rank update as
+              they climb — ready for ranked modes, weekly challenges, or
+              special event ladders.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >In-game screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with leaderboard UI from a game</span
+                >
+              </div>
+              <figcaption>
+                Example of a ranked leaderboard surface inside a live game.
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div class="service-modal-panel" data-service="authentication" hidden>
@@ -473,10 +535,47 @@
           <h2 id="service-modal-title-authentication">Authentication</h2>
           <div class="service-modal-body">
             <p>
-              Secure player login with guest accounts, social auth, and session
-              management.
+              Get players into your game fast, then keep their sessions secure.
+              ForgeX Authentication supports guest play, social login, and
+              account linking so progress stays with the player across devices.
             </p>
-            <!-- optional: <img src="..." alt="..." /> -->
+            <ul class="service-modal-features">
+              <li>Guest accounts with seamless upgrade to full login</li>
+              <li>Social providers and custom identity options</li>
+              <li>Secure session tokens and refresh flows</li>
+              <li>Account linking across platforms</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with auth / players panel image</span
+                >
+              </div>
+              <figcaption>
+                Manage providers, sessions, and player identities from the CMS.
+              </figcaption>
+            </figure>
+            <p>
+              Whether you need frictionless first-time play or hardened login
+              for competitive titles, auth stays out of the way — and stays
+              production-ready as your player base grows.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >In-game screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with login / account screen from a game</span
+                >
+              </div>
+              <figcaption>
+                Example sign-in or account linking flow inside a game client.
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div class="service-modal-panel" data-service="storage" hidden>
@@ -491,10 +590,47 @@
           <h2 id="service-modal-title-storage">Storage</h2>
           <div class="service-modal-body">
             <p>
-              Cloud save and sync for player data, inventories, and game
-              progress.
+              Persist player progress reliably across sessions and devices.
+              ForgeX Storage is built for game saves, inventories, profiles, and
+              any structured data your title needs to keep in sync.
             </p>
-            <!-- optional: <img src="..." alt="..." /> -->
+            <ul class="service-modal-features">
+              <li>Cloud save and cross-device sync</li>
+              <li>Inventories, profiles, and progress blobs</li>
+              <li>Version-aware writes to avoid stale overwrites</li>
+              <li>Fast reads tuned for client gameplay loops</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with player data / storage viewer image</span
+                >
+              </div>
+              <figcaption>
+                Inspect and manage stored player data from the CMS.
+              </figcaption>
+            </figure>
+            <p>
+              From soft-launch saves to live ops rollbacks, storage gives you a
+              durable backbone for player state — without standing up your own
+              sync stack.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >In-game screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with inventory or cloud-save UI from a game</span
+                >
+              </div>
+              <figcaption>
+                Example inventory or cloud-save experience powered by Storage.
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div class="service-modal-panel" data-service="analytics" hidden>
@@ -509,10 +645,46 @@
           <h2 id="service-modal-title-analytics">Analytics</h2>
           <div class="service-modal-body">
             <p>
-              Track player behavior, retention, and game events with live
-              insights.
+              Understand how players actually play. ForgeX Analytics captures
+              events, funnels, and retention signals so you can ship smarter
+              updates and catch issues before they become churn.
             </p>
-            <!-- optional: <img src="..." alt="..." /> -->
+            <ul class="service-modal-features">
+              <li>Custom game events and funnels</li>
+              <li>Retention, engagement, and cohort views</li>
+              <li>Live insights during launches and events</li>
+              <li>Dashboards tuned for game teams, not generic BI</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with analytics dashboard image</span
+                >
+              </div>
+              <figcaption>
+                Track retention, events, and live metrics in the CMS.
+              </figcaption>
+            </figure>
+            <p>
+              Instrument once, then use the same event stream for balance
+              decisions, monetization reviews, and post-launch health checks.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >Product screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with charts / funnel detail view</span
+                >
+              </div>
+              <figcaption>
+                Example funnel or cohort view for a live game feature.
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div class="service-modal-panel" data-service="economy" hidden>
@@ -527,9 +699,46 @@
           <h2 id="service-modal-title-economy">Economy</h2>
           <div class="service-modal-body">
             <p>
-              Manage currencies, shops, purchases, and in-game rewards at scale.
+              Run soft and hard currencies, shops, and rewards with confidence.
+              ForgeX Economy gives you the building blocks for wallets,
+              catalogs, grants, and purchase flows that stay fair and auditable.
             </p>
-            <!-- optional: <img src="..." alt="..." /> -->
+            <ul class="service-modal-features">
+              <li>Multiple currencies and wallet balances</li>
+              <li>Shops, catalogs, and priced offers</li>
+              <li>Rewards, grants, and spend transactions</li>
+              <li>Tools to monitor economy health at scale</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with economy / shop config image</span
+                >
+              </div>
+              <figcaption>
+                Configure currencies, offers, and reward rules in the CMS.
+              </figcaption>
+            </figure>
+            <p>
+              Keep live ops flexible: rotate shop contents, grant event rewards,
+              and adjust sinks and sources without a client rebuild.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >In-game screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with shop or wallet UI from a game</span
+                >
+              </div>
+              <figcaption>
+                Example in-game shop or currency wallet powered by Economy.
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div class="service-modal-panel" data-service="entity-support" hidden>
@@ -544,10 +753,48 @@
           <h2 id="service-modal-title-entity-support">Entity Support</h2>
           <div class="service-modal-body">
             <p>
-              Define and sync custom game entities with flexible schemas and
-              rules.
+              Model the objects that make your game unique — items, characters,
+              quests, buildings, and more. ForgeX Entity Support lets you define
+              schemas, rules, and sync behavior without locking yourself into a
+              rigid template.
             </p>
-            <!-- optional: <img src="..." alt="..." /> -->
+            <ul class="service-modal-features">
+              <li>Flexible entity schemas for custom game objects</li>
+              <li>Server-authoritative rules and validation</li>
+              <li>Sync state across clients and sessions</li>
+              <li>Extend entities as your game design evolves</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with entity schema / editor image</span
+                >
+              </div>
+              <figcaption>
+                Define and edit entity schemas and rules in the CMS.
+              </figcaption>
+            </figure>
+            <p>
+              Ship new content types and gameplay systems faster by treating
+              entities as first-class, managed data — not one-off backend
+              tables.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >In-game screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with entity-driven feature from a game</span
+                >
+              </div>
+              <figcaption>
+                Example gameplay feature driven by synced custom entities.
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div
@@ -566,10 +813,47 @@
           <h2 id="service-modal-title-management-system">Management System</h2>
           <div class="service-modal-body">
             <p>
-              Control your game from a cool designed dashboard. Things as
-              configs, players, tools and more.
+              Run your game from a purpose-built dashboard. The ForgeX
+              Management System puts configs, players, content tools, and live
+              ops controls in one place — designed for game teams, not generic
+              admin panels.
             </p>
-            <!-- optional: <img src="..." alt="..." /> -->
+            <ul class="service-modal-features">
+              <li>Game configs and remote settings</li>
+              <li>Player lookup, moderation, and support tools</li>
+              <li>Content and live-ops controls in one workspace</li>
+              <li>Role-friendly UI for designers and ops alike</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with main management dashboard image</span
+                >
+              </div>
+              <figcaption>
+                Overview of the ForgeX management dashboard.
+              </figcaption>
+            </figure>
+            <p>
+              From tuning a feature flag to helping a stuck player, the
+              management system is the control room for your live title.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with players / configs detail view</span
+                >
+              </div>
+              <figcaption>
+                Example player tools or config editor inside the CMS.
+              </figcaption>
+            </figure>
           </div>
         </div>
         <div
@@ -588,11 +872,49 @@
           <h2 id="service-modal-title-real-live-updates">Real Live Updates</h2>
           <div class="service-modal-body">
             <p>
-              Push real-time changes to players with live sync across devices.
+              Push changes to players the moment they matter. Real Live Updates
+              keeps game state, configs, and content in sync across devices so
+              your live ops land instantly — not on the next app restart.
             </p>
-           
+            <ul class="service-modal-features">
+              <li>Realtime sync across sessions and devices</li>
+              <li>Push config and content updates without redeploy</li>
+              <li>Live event state shared between players</li>
+              <li>Reliable delivery for fast-moving live ops</li>
+            </ul>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >CMS screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with live updates / publish panel image</span
+                >
+              </div>
+              <figcaption>
+                Publish and monitor live updates from the CMS.
+              </figcaption>
+            </figure>
+            <p>
+              Ideal for timed events, hotfixes, and shared world state — players
+              see the same truth at the same time.
+            </p>
+            <figure class="service-modal-media">
+              <div class="service-modal-placeholder">
+                <span class="service-modal-placeholder-label"
+                  >In-game screenshot</span
+                >
+                <span class="service-modal-placeholder-hint"
+                  >Replace with live event or sync moment from a game</span
+                >
+              </div>
+              <figcaption>
+                Example of a live event or sync update appearing in-game.
+              </figcaption>
+            </figure>
           </div>
         </div>
+        <div class="service-modal-scroll-overlay"></div>
       </div>
     </aside>
 
@@ -779,6 +1101,55 @@
           if (!document.body.classList.contains("service-modal-open")) return;
           closeDrawer();
         });
+      })();
+
+      (function () {
+        const WISHLIST_HASH = "#wishlist";
+
+        function scrollWishlistToCenter(behavior) {
+          const el = document.getElementById("wishlist");
+          if (!el) return;
+          el.scrollIntoView({
+            block: "center",
+            behavior: behavior || "smooth",
+          });
+        }
+
+        function isWishlistHash() {
+          return location.hash === WISHLIST_HASH;
+        }
+
+        document.querySelectorAll('a[href="#wishlist"]').forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            const el = document.getElementById("wishlist");
+            if (!el) return;
+            event.preventDefault();
+            if (location.hash !== WISHLIST_HASH) {
+              history.pushState(null, "", WISHLIST_HASH);
+            }
+            scrollWishlistToCenter("smooth");
+          });
+        });
+
+        window.addEventListener("hashchange", function () {
+          if (isWishlistHash()) scrollWishlistToCenter("smooth");
+        });
+
+        if (isWishlistHash()) {
+          if ("scrollRestoration" in history) {
+            history.scrollRestoration = "manual";
+          }
+          const centerOnLoad = function () {
+            scrollWishlistToCenter("smooth");
+          };
+          if (document.readyState === "complete") {
+            requestAnimationFrame(centerOnLoad);
+          } else {
+            window.addEventListener("load", function () {
+              requestAnimationFrame(centerOnLoad);
+            });
+          }
+        }
       })();
     </script>
   </body>
