@@ -16,7 +16,7 @@
       href="https://fonts.googleapis.com/css2?family=Carter+One&family=Luckiest+Guy&display=swap"
       rel="stylesheet"
     />
-    <title>Document</title>
+    <title>ForgeX</title>
   </head>
   <body>
     <navbar class="navbar">
@@ -73,7 +73,7 @@
             <br />
             and an intuitive dashboard to manage your game.
           </h2>
-          <a href="#wishlist" class="main-button">Start Building</a>
+          <a href="#wishlist" class="main-button">JOIN US NOW</a>
         </div>
         <div class="hero-image">
           <img
@@ -307,6 +307,7 @@
         <img src="../assets/potion.webp" alt="potion image" />
       </div>
     </section>
+    
     <section id="about" class="section about">
       <img
         class="about-bg-image"
@@ -356,9 +357,29 @@
             Drop your email and we'll notify you when early access opens —
             plus exclusive updates as we forge the platform.
           </p>
-          <form>
-            <input type="email" name="email" placeholder="Email" required />
-            <button class="main-button" type="submit">Send</button>
+          <form id="wishlist-form" novalidate>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              autocomplete="email"
+              aria-describedby="wishlist-toast"
+            />
+            <button class="main-button wishlist-submit" type="submit">
+              <span class="wishlist-submit-light" aria-hidden="true"></span>
+              <span class="wishlist-submit-label">Send</span>
+            </button>
+            <div
+              id="wishlist-toast"
+              class="wishlist-toast"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              hidden
+            >
+              <span class="wishlist-toast-badge"></span>
+              <span class="wishlist-toast-text"></span>
+            </div>
           </form>
         </div>
         <div class="contact-content-right">
@@ -407,10 +428,10 @@
           <p class="footer-tagline">
             Focus on your game, we'll handle the backend.
             <br />
-            Start building your game backend with ForgeX today.
+            Start building your game backend with ForgeX very soon.
           </p>
           <div class="footer-actions">
-            <a class="main-button footer-cta" href="#home">Start Building</a>
+            <a class="main-button footer-cta" href="#wishlist">JOIN US NOW</a>
             <!-- <a class="footer-email" href="mailto:hello@forgex.dev"
               >hello@forgex.dev</a
             > -->
@@ -423,14 +444,12 @@
           <h3>Explore</h3>
           <a href="#services">Services</a>
           <a href="#about">About</a>
-          <!-- <a href="#pricing">Pricing</a> -->
-        </div>
-        <div class="footer-link-col">
-          <h3>Resources</h3>
-          <!-- <a href="#">Docs</a> -->
           <a href="#wishlist">Wishlist</a>
+      </div>
+        <!-- <div class="footer-link-col">
+          <h3>Resources</h3>
           <a href="#home">Home</a>
-        </div>
+        </div> -->
         <div class="footer-link-col">
           <h3>Connect</h3>
           <a href="#" aria-label="Discord">Discord</a>
@@ -1039,6 +1058,28 @@
 
         let lastTrigger = null;
         let activeKey = null;
+        let lockedScrollY = 0;
+
+        function isModalScrollTarget(target) {
+          return !!(
+            target &&
+            target.closest &&
+            target.closest(".service-modal-scroll")
+          );
+        }
+
+        function preventBackgroundScroll(event) {
+          if (!document.body.classList.contains("service-modal-open")) return;
+          if (isModalScrollTarget(event.target)) return;
+          event.preventDefault();
+        }
+
+        function keepScrollLocked() {
+          if (!document.body.classList.contains("service-modal-open")) return;
+          if (window.scrollY !== lockedScrollY) {
+            window.scrollTo(0, lockedScrollY);
+          }
+        }
 
         function showPanel(key) {
           panels.forEach(function (panel) {
@@ -1058,6 +1099,7 @@
           if (!key) return;
           showPanel(key);
           lastTrigger = trigger || null;
+          lockedScrollY = window.scrollY;
           document.body.classList.add("service-modal-open");
           backdrop.classList.add("is-open");
           drawer.classList.add("is-open");
@@ -1078,6 +1120,14 @@
           }
           lastTrigger = null;
         }
+
+        document.addEventListener("wheel", preventBackgroundScroll, {
+          passive: false,
+        });
+        document.addEventListener("touchmove", preventBackgroundScroll, {
+          passive: false,
+        });
+        window.addEventListener("scroll", keepScrollLocked, { passive: true });
 
         openButtons.forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -1105,6 +1155,8 @@
 
       (function () {
         const WISHLIST_HASH = "#wishlist";
+        const WISHLIST_SCRIPT_URL =
+          "https://script.google.com/macros/s/AKfycbxvMLQrQCvqJcJd2aWUrwq31y5XX6-1XZxouxuu5wEAS-KEG58O5Hj6nXREUkuxj6k/exec";
 
         function scrollWishlistToCenter(behavior) {
           const el = document.getElementById("wishlist");
@@ -1149,6 +1201,115 @@
               requestAnimationFrame(centerOnLoad);
             });
           }
+        }
+
+        const form = document.getElementById("wishlist-form");
+        if (form) {
+          const submitBtn = form.querySelector(".wishlist-submit");
+          const labelEl = submitBtn
+            ? submitBtn.querySelector(".wishlist-submit-label")
+            : null;
+          const emailInput = form.elements.namedItem("email");
+          const toast = document.getElementById("wishlist-toast");
+          const toastBadge = toast
+            ? toast.querySelector(".wishlist-toast-badge")
+            : null;
+          const toastText = toast
+            ? toast.querySelector(".wishlist-toast-text")
+            : null;
+          const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          let toastHideTimer = null;
+          let toastClearTimer = null;
+
+          function setButtonState(state) {
+            if (!submitBtn || !labelEl) return;
+            submitBtn.classList.toggle("is-loading", state === "loading");
+            submitBtn.disabled = state === "loading";
+            labelEl.textContent = state === "loading" ? "Sending" : "Send";
+          }
+
+          function hideToast() {
+            if (!toast) return;
+            toast.classList.remove("is-visible");
+            if (toastClearTimer) clearTimeout(toastClearTimer);
+            toastClearTimer = setTimeout(function () {
+              toast.hidden = true;
+              toast.classList.remove("is-success", "is-error");
+              if (toastBadge) toastBadge.textContent = "";
+              if (toastText) toastText.textContent = "";
+            }, 380);
+          }
+
+          function showToast(type, badge, message) {
+            if (!toast || !toastBadge || !toastText) return;
+            if (toastHideTimer) clearTimeout(toastHideTimer);
+            if (toastClearTimer) clearTimeout(toastClearTimer);
+
+            toast.hidden = false;
+            toast.classList.remove("is-success", "is-error", "is-visible");
+            toast.classList.add(type === "success" ? "is-success" : "is-error");
+            toastBadge.textContent = badge;
+            toastText.textContent = message;
+
+            // Next frame so enter transition runs from the hidden state.
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () {
+                toast.classList.add("is-visible");
+              });
+            });
+
+            toastHideTimer = setTimeout(hideToast, 3200);
+          }
+
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (submitBtn && submitBtn.disabled) return;
+
+            const email =
+              emailInput && emailInput.value ? emailInput.value.trim() : "";
+
+            if (!email) {
+              showToast(
+                "error",
+                "MISS",
+                "Empty slot — drop an email to forge ahead."
+              );
+              if (emailInput) emailInput.focus();
+              return;
+            }
+
+            if (!EMAIL_RE.test(email)) {
+              showToast(
+                "error",
+                "DENIED",
+                "Invalid rune — that doesn't look like an email."
+              );
+              if (emailInput) emailInput.focus();
+              return;
+            }
+
+            setButtonState("loading");
+
+            fetch(WISHLIST_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ email: email }),
+            }).catch(function () {});
+
+            // Don't wait on Apps Script (~5–10s). no-cors can't confirm success anyway.
+            setTimeout(function () {
+              form.reset();
+              setButtonState("idle");
+              showToast(
+                "success",
+                "UNLOCKED",
+                "You're on the ForgeX wishlist. See you at launch!"
+              );
+            }, 900);
+          });
         }
       })();
     </script>
