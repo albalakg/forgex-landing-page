@@ -192,6 +192,7 @@ img, h1, h2, p {
 
 :root {
     --primary-color: #56e373;
+    --ember-color: #e85d04;
 }
 
 .navbar {
@@ -498,6 +499,8 @@ img, h1, h2, p {
     left: 0;
     right: 0;
     margin: auto;
+    text-align: center;
+    text-decoration: none;
 }
 
 .services-card-asset {
@@ -1618,3 +1621,1403 @@ img, h1, h2, p {
     }
 }
 /* Media Queries End */
+
+/* Services detail chambers */
+.services-page {
+    background: #000;
+}
+
+.chambers {
+    background: #000;
+    padding-top: 4.5rem;
+}
+
+.chamber {
+    --chamber-accent: var(--primary-color);
+    --chamber-glow: rgba(86, 227, 115, 0.14);
+    --chamber-glow-mid: rgba(86, 227, 115, 0.05);
+    --chamber-glow-soft: rgba(86, 227, 115, 0.018);
+    --glow-x: 78%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    scroll-margin-top: 5.5rem;
+    padding: clamp(2.75rem, 5.5vw, 4.5rem) clamp(1.5rem, 6vw, 5rem);
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.55s ease;
+}
+
+.chamber.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chamber--green {
+    --chamber-accent: var(--primary-color);
+    --chamber-glow: rgba(86, 227, 115, 0.14);
+    --chamber-glow-mid: rgba(86, 227, 115, 0.05);
+    --chamber-glow-soft: rgba(86, 227, 115, 0.018);
+}
+
+.chamber--ember {
+    --chamber-accent: var(--ember-color);
+    --chamber-glow: rgba(232, 93, 4, 0.16);
+    --chamber-glow-mid: rgba(232, 93, 4, 0.06);
+    --chamber-glow-soft: rgba(232, 93, 4, 0.02);
+}
+
+.chamber--ember:not(:last-child)::after,
+.chamber--live:not(:last-child)::after {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 25%,
+        rgba(232, 93, 4, 0.4) 50%,
+        rgba(255, 255, 255, 0.04) 75%,
+        transparent 100%
+    );
+}
+
+.chamber--live {
+    --chamber-accent: var(--ember-color);
+    --chamber-glow: rgba(232, 93, 4, 0.18);
+    --chamber-glow-mid: rgba(232, 93, 4, 0.07);
+    --chamber-glow-soft: rgba(232, 93, 4, 0.025);
+}
+
+.chamber--flip {
+    --glow-x: 22%;
+}
+
+/* Soft forge atmosphere — wide wash, faint grain */
+.chamber::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #000;
+    background-image:
+        radial-gradient(
+            ellipse 95% 95% at var(--glow-x) 48%,
+            var(--chamber-glow) 0%,
+            var(--chamber-glow-mid) 38%,
+            var(--chamber-glow-soft) 62%,
+            transparent 88%
+        ),
+        radial-gradient(
+            ellipse 140% 80% at 50% 110%,
+            rgba(255, 255, 255, 0.018) 0%,
+            transparent 58%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.8 0 0 0 0 0.35 0 0 0 0.022 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: auto, auto, 180px 180px;
+    background-position: center, center, center;
+    opacity: 1;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    transition:
+        opacity 0.55s ease,
+        background-image 0.55s ease;
+}
+
+/* Soft black blend from the top bar into the first chamber */
+.chamber:first-child {
+    --glow-y: 58%;
+}
+
+.chamber:first-child::before {
+    background-image:
+        linear-gradient(
+            180deg,
+            #000 0%,
+            #000 18%,
+            rgba(0, 0, 0, 0.85) 32%,
+            rgba(0, 0, 0, 0.35) 48%,
+            transparent 68%
+        ),
+        radial-gradient(
+            ellipse 95% 95% at var(--glow-x) var(--glow-y, 48%),
+            var(--chamber-glow) 0%,
+            var(--chamber-glow-mid) 38%,
+            var(--chamber-glow-soft) 62%,
+            transparent 88%
+        ),
+        radial-gradient(
+            ellipse 140% 80% at 50% 110%,
+            rgba(255, 255, 255, 0.018) 0%,
+            transparent 58%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.8 0 0 0 0 0.35 0 0 0 0.022 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: auto, auto, auto, 180px 180px;
+    mask-image: linear-gradient(
+        180deg,
+        #000 0%,
+        #000 32%,
+        transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+        180deg,
+        #000 0%,
+        #000 32%,
+        transparent 100%
+    );
+}
+
+.chamber--ember::before,
+.chamber--live::before {
+    background-image:
+        radial-gradient(
+            ellipse 95% 95% at var(--glow-x) 48%,
+            var(--chamber-glow) 0%,
+            var(--chamber-glow-mid) 38%,
+            var(--chamber-glow-soft) 62%,
+            transparent 88%
+        ),
+        radial-gradient(
+            ellipse 140% 80% at 50% 110%,
+            rgba(232, 93, 4, 0.03) 0%,
+            transparent 58%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.3 0 0 0 0 0.08 0 0 0 0.025 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.chamber:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: 0;
+    z-index: 2;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.04) 25%,
+        rgba(86, 227, 115, 0.35) 50%,
+        rgba(255, 255, 255, 0.04) 75%,
+        transparent 100%
+    );
+    opacity: 0.55;
+}
+
+.chamber-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+    gap: clamp(1.75rem, 4.5vw, 4rem);
+    align-items: center;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.chamber--flip .chamber-grid {
+    direction: rtl;
+}
+
+.chamber--flip .chamber-grid > * {
+    direction: ltr;
+}
+
+.chamber-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    max-width: 34rem;
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+        opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+        transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
+}
+
+.chamber.is-visible .chamber-copy {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chamber-label {
+    margin: 0;
+    color: var(--chamber-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: color 0.4s ease;
+}
+
+.chamber-title,
+.services-page .chamber-title,
+.services-page .chamber h1.chamber-title,
+.services-page .chamber h2.chamber-title {
+    margin: 0;
+    color: #fff !important;
+    font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+}
+
+.services-page .chamber-label {
+    color: var(--chamber-accent);
+}
+
+.chamber--ember .chamber-label,
+.chamber--live .chamber-label,
+.chamber--ember .chamber-title,
+.chamber--live .chamber-title {
+    color: #fff !important;
+}
+
+.chamber-body {
+    margin: 0;
+    color: rgba(238, 238, 220, 0.72);
+    font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+    line-height: 1.55;
+}
+
+.chamber-bullets {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.55rem;
+}
+
+.chamber-bullets--row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 0.85rem;
+}
+
+.chamber-bullets li {
+    position: relative;
+    padding-left: 1.15rem;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.98rem;
+    line-height: 1.4;
+}
+
+.chamber-bullets li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.45em;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--chamber-accent);
+    transition: background 0.35s ease;
+}
+
+.chamber-bullets--cycle li {
+    padding-left: 0;
+}
+
+.chamber-bullets--cycle li::before {
+    display: none;
+}
+
+.chamber-bullets--command li {
+    padding-left: 0;
+}
+
+.chamber-bullets--command li::before {
+    display: none;
+}
+
+.chamber-caption {
+    margin: 0;
+    color: rgba(238, 238, 220, 0.55);
+    font-size: 0.92rem;
+    line-height: 1.4;
+}
+
+.chamber-action {
+    appearance: none;
+    border: 1px solid rgba(86, 227, 115, 0.45);
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    padding: 0.55rem 1.2rem;
+    border-radius: 0.65rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+.chamber-action:hover:not(:disabled) {
+    background: rgba(86, 227, 115, 0.14);
+    transform: translateY(-1px);
+}
+
+.chamber--ember .chamber-action,
+.chamber-action--ember {
+    border-color: rgba(232, 93, 4, 0.55);
+}
+
+.chamber--ember .chamber-action:hover:not(:disabled),
+.chamber-action--ember:hover:not(:disabled) {
+    background: rgba(232, 93, 4, 0.16);
+}
+
+.chamber-action:disabled {
+    opacity: 0.65;
+    cursor: default;
+}
+
+.chamber-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: clamp(380px, 50vw, 640px);
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+}
+
+.chamber.is-visible .chamber-visual {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chamber-char-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    border-radius: 0.5rem;
+}
+
+.chamber-char-btn:focus-visible {
+    outline: 2px solid rgba(86, 227, 115, 0.65);
+    outline-offset: 6px;
+}
+
+.chamber-action:focus-visible,
+.codex-tab:focus-visible,
+.realm-toggle-btn:focus-visible,
+.command-mod:focus-visible {
+    outline: 2px solid rgba(86, 227, 115, 0.65);
+    outline-offset: 3px;
+}
+
+/* Uniform large characters — no float */
+.chamber-char {
+    position: relative;
+    z-index: 1;
+    width: 800px;
+    max-width: 60vw;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5));
+    animation: none;
+    transition:
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.4s ease;
+}
+
+.chamber-ring {
+    position: absolute;
+    z-index: 0;
+    width: min(120%, 820px);
+    height: auto;
+    opacity: 0.88;
+    animation: none;
+    transition:
+        opacity 0.45s ease,
+        filter 0.45s ease;
+}
+
+/* ——— Identity portal — segmented rune arcs ——— */
+.portal-gate {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.portal-gate-svg {
+    width: min(88%, 560px);
+    aspect-ratio: 1;
+    overflow: visible;
+}
+
+.portal-seg {
+    fill: none;
+    stroke-linecap: round;
+    transform-origin: 100px 100px;
+    transition:
+        stroke 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.55s ease,
+        filter 0.55s ease;
+}
+
+.portal-seg--outer {
+    stroke: rgba(86, 227, 115, 0.28);
+    stroke-width: 1.6;
+    stroke-dasharray: 28 18 10 18 34 22;
+    stroke-dashoffset: 40;
+    opacity: 0.55;
+}
+
+.portal-seg--mid {
+    stroke: rgba(86, 227, 115, 0.38);
+    stroke-width: 2.2;
+    stroke-dasharray: 42 24 16 20;
+    stroke-dashoffset: 60;
+    opacity: 0.5;
+}
+
+.portal-seg--inner {
+    stroke: rgba(86, 227, 115, 0.45);
+    stroke-width: 1.4;
+    stroke-dasharray: 18 14 8 16 22 12;
+    stroke-dashoffset: 30;
+    opacity: 0.6;
+}
+
+.portal-bloom {
+    position: absolute;
+    width: min(70%, 400px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(86, 227, 115, 0.16) 0%,
+        rgba(86, 227, 115, 0.04) 45%,
+        transparent 72%
+    );
+    opacity: 0.35;
+    transform: scale(0.85);
+    filter: blur(4px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chamber.is-portal-open .portal-seg--outer {
+    stroke: rgba(140, 255, 180, 0.75);
+    stroke-dashoffset: 0;
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(86, 227, 115, 0.35));
+}
+
+.chamber.is-portal-open .portal-seg--mid {
+    stroke: rgba(86, 227, 115, 0.85);
+    stroke-dashoffset: 0;
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(86, 227, 115, 0.4));
+}
+
+.chamber.is-portal-open .portal-seg--inner {
+    stroke: rgba(200, 255, 220, 0.9);
+    stroke-dashoffset: 0;
+    opacity: 1;
+}
+
+.chamber.is-portal-open .portal-bloom {
+    opacity: 1;
+    transform: scale(1.12);
+}
+
+.chamber.is-portal-open .chamber-char {
+    filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.45))
+        drop-shadow(0 0 28px rgba(86, 227, 115, 0.2));
+}
+
+.chamber.is-portal-shimmer .portal-bloom {
+    animation: portal-bloom-pulse 0.95s ease;
+}
+
+.chamber.is-portal-shimmer .portal-seg--mid {
+    animation: portal-arc-flash 0.95s ease;
+}
+
+@keyframes portal-bloom-pulse {
+    0% {
+        opacity: 0.55;
+        transform: scale(0.95);
+        filter: blur(4px) brightness(1);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.2);
+        filter: blur(6px) brightness(1.55);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1.12);
+        filter: blur(4px) brightness(1);
+    }
+}
+
+@keyframes portal-arc-flash {
+    0% {
+        filter: brightness(1);
+    }
+    35% {
+        filter: brightness(1.8) drop-shadow(0 0 14px rgba(86, 227, 115, 0.6));
+    }
+    100% {
+        filter: brightness(1) drop-shadow(0 0 10px rgba(86, 227, 115, 0.4));
+    }
+}
+
+/* ——— Two Realms ——— */
+.chamber-visual--blend {
+    overflow: hidden;
+}
+
+.realm-heat {
+    position: absolute;
+    top: -2%;
+    left: 50%;
+    z-index: 0;
+    width: 62%;
+    height: 48%;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(86, 227, 115, 0.28) 0%,
+        rgba(86, 227, 115, 0.08) 42%,
+        transparent 72%
+    );
+    filter: blur(22px);
+    opacity: 0.78;
+    transform: translateX(-50%) rotate(-18deg) translateY(-8%);
+    transition:
+        background 0.55s ease,
+        opacity 0.55s ease;
+    pointer-events: none;
+}
+
+.chamber.is-realm-live .realm-heat,
+.chamber--live .realm-heat {
+    background: radial-gradient(
+        circle,
+        rgba(232, 93, 4, 0.32) 0%,
+        rgba(232, 93, 4, 0.1) 42%,
+        transparent 72%
+    );
+    opacity: 0.9;
+}
+
+.chamber.is-realm-live .chamber-ring,
+.chamber--live .chamber-ring {
+    opacity: 1;
+    filter: saturate(1.15) brightness(1.05);
+}
+
+.chamber.is-realm-pulse .realm-heat {
+    animation: chamber-realm-glow 0.7s ease;
+}
+
+@keyframes chamber-realm-glow {
+    0% {
+        opacity: 0.65;
+        filter: blur(22px) brightness(1);
+        transform: translateX(-50%) rotate(-18deg) translateY(-8%);
+    }
+    40% {
+        opacity: 1;
+        filter: blur(28px) brightness(1.3);
+        transform: translateX(-50%) rotate(-14deg) translateY(-10%) scale(1.08);
+    }
+    100% {
+        opacity: 0.9;
+        filter: blur(22px) brightness(1);
+        transform: translateX(-50%) rotate(-18deg) translateY(-8%);
+    }
+}
+
+/* Two Realms — larger maze, bubble, and figure */
+#two-realms .chamber-visual {
+    min-height: clamp(440px, 56vw, 720px);
+}
+
+#two-realms .chamber-ring {
+    width: min(165%, 720px);
+    max-width: 60vw;
+}
+
+/* ——— Vault — treasure glow + ring ——— */
+.vault-glow {
+    position: absolute;
+    z-index: 0;
+    width: 68%;
+    height: 58%;
+    bottom: 6%;
+    left: 50%;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(232, 176, 48, 0.28) 0%,
+        rgba(86, 227, 115, 0.1) 42%,
+        transparent 72%
+    );
+    filter: blur(28px);
+    opacity: 0.9;
+    pointer-events: none;
+    animation: vault-glow-breathe 4.2s ease-in-out infinite;
+}
+
+@keyframes vault-glow-breathe {
+    0%,
+    100% {
+        opacity: 0.75;
+        transform: scale(0.96);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+#vault .chamber-ring {
+    width: min(118%, 780px);
+    opacity: 0.72;
+    filter: saturate(0.85) brightness(1.05);
+}
+
+#vault .chamber-char {
+    width: min(100%, 820px);
+    max-height: 760px;
+}
+
+/* ——— War Table ——— */
+.war-board {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    gap: 0.3rem 1.25rem;
+    align-items: baseline;
+    padding: 1.1rem 1.35rem;
+    border-left: 3px solid var(--ember-color);
+    background: rgba(232, 93, 4, 0.06);
+    min-width: min(100%, 20rem);
+    transition:
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.war-board.is-flash {
+    animation: war-board-flash 0.55s ease;
+}
+
+@keyframes war-board-flash {
+    0% {
+        background: rgba(232, 93, 4, 0.06);
+        box-shadow: none;
+    }
+    35% {
+        background: rgba(232, 93, 4, 0.22);
+        box-shadow: 0 0 28px rgba(232, 93, 4, 0.35);
+    }
+    100% {
+        background: rgba(232, 93, 4, 0.06);
+        box-shadow: none;
+    }
+}
+
+.war-board-label {
+    grid-column: 1;
+    color: rgba(238, 238, 220, 0.55);
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.war-board-rank {
+    grid-column: 2;
+    color: #fff;
+    font-size: 2.35rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.3s ease;
+}
+
+.chamber.is-war-climbed .war-board-rank {
+    color: #ffb347;
+}
+
+.war-board-ticks {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 0.45rem;
+}
+
+.war-board-ticks span {
+    flex: 1;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.12);
+    transition: background 0.3s ease;
+}
+
+.war-board-ticks span.is-on {
+    background: rgba(232, 93, 4, 0.85);
+}
+
+.chamber-char.is-clashing {
+    animation: war-ember-spark 0.5s ease;
+}
+
+@keyframes war-ember-spark {
+    0% {
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
+    }
+    40% {
+        filter: drop-shadow(0 18px 40px rgba(232, 93, 4, 0.45)) brightness(1.22);
+    }
+    100% {
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
+    }
+}
+
+/* ——— Treasury ——— */
+.treasury-meter {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    width: fit-content;
+}
+
+.treasury-gold-wrap {
+    position: relative;
+    display: inline-block;
+}
+
+.treasury-gold {
+    color: #ffc857;
+    font-size: 2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+.treasury-gold-label {
+    color: rgba(238, 238, 220, 0.5);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.treasury-ledger {
+    position: absolute;
+    left: calc(100% + 0.2rem);
+    bottom: 0.25rem;
+    margin: 0;
+    white-space: nowrap;
+    color: #ffc857;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.treasury-ledger.is-flash {
+    opacity: 1;
+}
+
+.chamber-char.is-granting {
+    animation: treasury-settle 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes treasury-settle {
+    0% {
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
+    }
+    40% {
+        filter: drop-shadow(0 18px 36px rgba(255, 200, 87, 0.35)) brightness(1.12);
+    }
+    100% {
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
+    }
+}
+
+/* ——— Codex — entity glyphs ——— */
+.codex-glyph {
+    position: absolute;
+    z-index: 2;
+    top: 10%;
+    right: 8%;
+    min-width: 4.5rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.4rem;
+    border: 1px solid rgba(86, 227, 115, 0.45);
+    background: rgba(0, 0, 0, 0.62);
+    color: #d8ffe3;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition:
+        opacity 0.35s ease,
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.35s ease,
+        color 0.35s ease;
+}
+
+.codex-glyph.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#codex.is-codex-flash .codex-glyph {
+    border-color: rgba(140, 255, 180, 0.8);
+    color: #fff;
+    box-shadow: 0 0 22px rgba(86, 227, 115, 0.28);
+}
+
+#codex.is-codex-flash .chamber-visual {
+    filter: none;
+}
+
+#codex .chamber-visual {
+    transition: filter 0.35s ease;
+}
+
+#codex.is-codex-flash .chamber-visual::before {
+    opacity: 1;
+}
+
+#codex .chamber-visual::before {
+    content: "";
+    position: absolute;
+    inset: 18% 12%;
+    z-index: 0;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(86, 227, 115, 0.12) 0%,
+        transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.codex-tab {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.78);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.codex-tab:hover {
+    border-color: rgba(86, 227, 115, 0.4);
+    color: #fff;
+}
+
+.codex-tab.is-active {
+    background: rgba(86, 227, 115, 0.16);
+    border-color: rgba(86, 227, 115, 0.55);
+    color: #fff;
+}
+
+/* ——— Command ——— */
+.command-mod {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.88);
+    font: inherit;
+    text-align: left;
+    padding: 0.15rem 0 0.15rem 1.15rem;
+    cursor: pointer;
+    position: relative;
+    width: 100%;
+    transition: color 0.25s ease;
+}
+
+.command-mod::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: rgba(255, 255, 255, 0.25);
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.command-mod:hover,
+.command-mod.is-active,
+.command-mod:focus-visible {
+    color: #fff;
+    outline: none;
+}
+
+.command-mod:hover::before,
+.command-mod.is-active::before,
+.command-mod:focus-visible::before {
+    background: var(--chamber-accent);
+    box-shadow: 0 0 10px rgba(86, 227, 115, 0.45);
+}
+
+.command-nodes {
+    position: absolute;
+    inset: 8% 6%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.command-node {
+    position: absolute;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.4rem;
+    border: 1px solid rgba(86, 227, 115, 0.06);
+    background: rgba(0, 0, 0, 0.3);
+    color: rgba(238, 238, 220, 0.28);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.08;
+    transform: translateY(0);
+    transition:
+        opacity 0.35s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease;
+}
+
+.command-node[data-node="keys"] {
+    top: 12%;
+    left: 8%;
+}
+
+.command-node[data-node="dash"] {
+    top: 8%;
+    right: 10%;
+}
+
+.command-node[data-node="rev"] {
+    bottom: 18%;
+    left: 14%;
+}
+
+.command-node.is-lit {
+    opacity: 1;
+    color: #d8ffe3;
+    border-color: rgba(86, 227, 115, 0.75);
+    background: rgba(0, 0, 0, 0.62);
+    box-shadow: 0 0 28px rgba(86, 227, 115, 0.4);
+    transform: translateY(-28px);
+    animation: command-node-bob 1.8s ease-in-out infinite;
+}
+
+.command-node[data-node="dash"].is-lit {
+    transform: translateY(-32px) translateX(10px);
+}
+
+.command-node[data-node="rev"].is-lit {
+    transform: translateY(-24px) translateX(-8px);
+}
+
+@keyframes command-node-bob {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+/* ——— Live Pulse — ring ripple ——— */
+.chamber-broadcast {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+}
+
+.chamber-broadcast::before,
+.chamber-broadcast::after {
+    content: "";
+    position: absolute;
+    width: min(42%, 280px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid rgba(86, 227, 115, 0.45);
+    box-shadow: 0 0 24px rgba(86, 227, 115, 0.2);
+    opacity: 0;
+    transform: scale(0.55);
+}
+
+.chamber-broadcast.is-broadcasting {
+    opacity: 1;
+}
+
+.chamber-broadcast.is-broadcasting::before {
+    animation: publish-ripple 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.chamber-broadcast.is-broadcasting::after {
+    animation: publish-ripple 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+@keyframes publish-ripple {
+    0% {
+        opacity: 0.85;
+        transform: scale(0.55);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(2.4);
+    }
+}
+
+.pulse-sync {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+}
+
+.pulse-sync-count {
+    color: var(--chamber-accent);
+    font-size: 1.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.pulse-sync-label {
+    color: rgba(238, 238, 220, 0.5);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.chamber-publish {
+    margin-top: 0.1rem;
+    font-size: 1rem;
+    padding: 0.65rem 1.5rem;
+}
+
+.chamber-char.is-anvil-hit {
+    animation: anvil-hit 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes anvil-hit {
+    0% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(10px);
+    }
+    60% {
+        transform: translateY(4px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* ——— Oracle — floating speech near face ——— */
+.oracle-whisper {
+    position: absolute;
+    z-index: 3;
+    top: 6%;
+    left: 48%;
+    max-width: min(48%, 16rem);
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    border-radius: 1rem 1rem 1rem 0.3rem;
+    border: 1px solid rgba(86, 227, 115, 0.4);
+    background: rgba(4, 16, 10, 0.78);
+    color: rgba(238, 238, 220, 0.95);
+    font-size: 0.9rem;
+    font-style: italic;
+    line-height: 1.4;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+}
+
+.oracle-whisper::before {
+    content: "";
+    position: absolute;
+    left: 1rem;
+    bottom: -7px;
+    width: 12px;
+    height: 12px;
+    background: rgba(4, 16, 10, 0.78);
+    border-right: 1px solid rgba(86, 227, 115, 0.4);
+    border-bottom: 1px solid rgba(86, 227, 115, 0.4);
+    transform: rotate(45deg);
+}
+
+.oracle-whisper.is-visible,
+.oracle-whisper.is-typing {
+    opacity: 1;
+}
+
+.oracle-whisper.is-typing::after {
+    content: "▍
+    display: inline-block;
+    margin-left: 1px;
+    animation: oracle-caret 0.7s step-end infinite;
+}
+
+@keyframes oracle-caret {
+    50% {
+        opacity: 0;
+    }
+}
+
+.chamber-char.is-reading {
+    animation: oracle-glow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes oracle-glow {
+    0% {
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
+    }
+    40% {
+        filter: drop-shadow(0 20px 42px rgba(86, 227, 115, 0.3)) brightness(1.12);
+    }
+    100% {
+        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
+    }
+}
+
+.realm-toggle {
+    display: inline-flex;
+    gap: 0.55rem;
+    margin-top: 0.25rem;
+}
+
+.realm-toggle-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: transparent;
+    color: #fff;
+    padding: 0.55rem 1.25rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease,
+        transform 0.2s ease,
+        box-shadow 0.25s ease;
+}
+
+.realm-toggle-btn:hover {
+    transform: translateY(-1px);
+}
+
+.realm-toggle-btn.is-active {
+    background: var(--chamber-accent);
+    border-color: var(--chamber-accent);
+    color: #062410;
+    box-shadow: 0 0 18px rgba(86, 227, 115, 0.28);
+}
+
+.chamber--live .realm-toggle-btn.is-active {
+    color: #fff;
+    box-shadow: 0 0 18px rgba(232, 93, 4, 0.35);
+}
+
+@media (max-width: 900px) {
+    .chamber {
+        padding: clamp(2.25rem, 6vw, 3.25rem) clamp(1.15rem, 5vw, 2rem);
+    }
+
+    .chamber-grid,
+    .chamber--flip .chamber-grid {
+        grid-template-columns: 1fr;
+        direction: ltr;
+        gap: 1.35rem;
+    }
+
+    .chamber-copy {
+        max-width: none;
+        order: 1;
+        gap: 0.75rem;
+    }
+
+    .chamber-visual {
+        order: 2;
+        min-height: 280px;
+    }
+
+    .chamber-char {
+        width: min(100%, 520px);
+        max-height: 480px;
+    }
+
+    .chamber-ring {
+        width: min(125%, 580px);
+    }
+
+    .war-board {
+        width: 100%;
+    }
+
+    .command-nodes {
+        inset: 4% 2%;
+    }
+
+    .command-node {
+        font-size: 0.65rem;
+    }
+
+    .command-node.is-lit {
+        transform: translateY(-18px);
+    }
+
+    .portal-gate-svg {
+        width: min(92%, 400px);
+    }
+
+    #vault .chamber-char {
+        width: min(100%, 620px);
+        max-height: 560px;
+    }
+
+    #vault .chamber-ring {
+        width: min(130%, 680px);
+    }
+
+    .treasury-ledger {
+        left: calc(100% + 0.15rem);
+        right: auto;
+        bottom: 0.2rem;
+        font-size: 0.72rem;
+    }
+
+    #two-realms .chamber-visual {
+        min-height: 320px;
+    }
+
+    #two-realms .chamber-ring {
+        width: min(140%, 640px);
+    }
+
+    #two-realms .chamber-char {
+        width: min(100%, 580px);
+        max-height: 520px;
+    }
+
+    #two-realms .realm-heat {
+        width: 70%;
+        height: 52%;
+    }
+
+    .oracle-whisper {
+        top: 2%;
+        left: 10%;
+        max-width: min(84%, 18rem);
+    }
+
+    .codex-glyph {
+        top: 4%;
+        right: 4%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chamber {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .chamber-copy,
+    .chamber-visual {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .chamber-char,
+    .chamber-ring,
+    .command-node.is-lit {
+        animation: none !important;
+        transition: none;
+    }
+
+    .chamber-broadcast.is-broadcasting::before,
+    .chamber-broadcast.is-broadcasting::after {
+        animation: none;
+        opacity: 0.35;
+        transform: scale(1.4);
+    }
+
+    .portal-seg,
+    .portal-bloom,
+    .realm-heat,
+    .vault-glow,
+    .command-node,
+    .treasury-ledger,
+    .oracle-whisper,
+    .codex-glyph {
+        transition: none;
+        animation: none !important;
+    }
+
+    .chamber.is-portal-shimmer .portal-bloom,
+    .chamber.is-portal-shimmer .portal-seg--mid,
+    .chamber.is-realm-pulse .realm-heat,
+    .chamber-char.is-clashing,
+    .chamber-char.is-granting,
+    .chamber-char.is-anvil-hit,
+    .chamber-char.is-reading,
+    .war-board.is-flash {
+        animation: none;
+    }
+}
+

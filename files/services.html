@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Carter+One&family=Luckiest+Guy&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../src/favicon.svg" />
+    <title>ForgeX — Services</title>
+  </head>
+  <body class="services-page">
+    <navbar class="navbar scrolled">
+      <a href="index.html#home" class="navbar-logo">
+        <img src="../assets/simple-logo-transparent.png" alt="logo" />
+      </a>
+      <div class="navbar-menu">
+        <div class="navbar-menu-item">
+          <a href="index.html#services">SERVICES</a>
+        </div>
+        <div class="navbar-menu-item">
+          <a href="index.html#about">ABOUT</a>
+        </div>
+        <div class="navbar-menu-item">
+          <a href="index.html#wishlist">WISHLIST</a>
+        </div>
+      </div>
+    </navbar>
+
+    <main class="chambers">
+      <section
+        id="identity"
+        class="chamber chamber--green"
+        data-chamber
+        data-portal
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label" data-portal-label>Identity</p>
+            <h1 class="chamber-title">Players enter in one tap</h1>
+            <p class="chamber-body">
+              Anonymous device login, social bind when they're ready, and
+              sessions that travel with the player.
+            </p>
+            <ul class="chamber-bullets">
+              <li>Device ID → JWT session</li>
+              <li>Optional Apple / Google link</li>
+              <li>Persistent player profile</li>
+            </ul>
+            <button type="button" class="chamber-action" data-portal-enter>
+              ENTER
+            </button>
+            <p class="chamber-caption" data-portal-caption>
+              Tap Enter — forge a session through the gate.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <div class="portal-gate" aria-hidden="true">
+              <div class="portal-bloom"></div>
+              <svg
+                class="portal-gate-svg"
+                viewBox="0 0 200 200"
+                aria-hidden="true"
+              >
+                <circle
+                  class="portal-seg portal-seg--outer"
+                  cx="100"
+                  cy="100"
+                  r="92"
+                />
+                <circle
+                  class="portal-seg portal-seg--mid"
+                  cx="100"
+                  cy="100"
+                  r="72"
+                />
+                <circle
+                  class="portal-seg portal-seg--inner"
+                  cx="100"
+                  cy="100"
+                  r="52"
+                />
+              </svg>
+            </div>
+            <button
+              type="button"
+              class="chamber-char-btn"
+              data-portal-enter
+              aria-label="Enter through the identity portal"
+            >
+              <img
+                class="chamber-char"
+                src="../assets/orc_welcome-transparent.png"
+                alt="ForgeX identity orc welcoming players"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="two-realms"
+        class="chamber chamber--green chamber--flip"
+        data-chamber
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Two Realms</p>
+            <h2 class="chamber-title">Train in Dev. Ship in Live.</h2>
+            <p class="chamber-body">
+              Same tools, sealed walls — isolated keys, data, configs, and
+              assets. Promote when the forge is ready.
+            </p>
+            <div
+              class="realm-toggle"
+              role="group"
+              aria-label="Environment realm"
+            >
+              <button
+                type="button"
+                class="realm-toggle-btn is-active"
+                data-realm="dev"
+                aria-pressed="true"
+              >
+                DEV
+              </button>
+              <button
+                type="button"
+                class="realm-toggle-btn"
+                data-realm="live"
+                aria-pressed="false"
+              >
+                LIVE
+              </button>
+            </div>
+            <p class="chamber-caption" data-realm-caption>
+              Practice forge — safe iteration, sealed from production players.
+            </p>
+          </div>
+          <div class="chamber-visual chamber-visual--blend">
+            <div class="realm-heat" aria-hidden="true"></div>
+            <img
+              class="chamber-ring"
+              src="../assets/spell_ring_transparent.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="chamber-char"
+              src="../assets/orc_forge-transparent.png"
+              alt="Forge orc holding a hammer between Dev and Live realms"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="vault"
+        class="chamber chamber--green"
+        data-chamber
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Vault</p>
+            <h2 class="chamber-title">Heavy loot stays until needed</h2>
+            <p class="chamber-body">
+              Upload, version, and lazy-load assets by design — faster boots,
+              smaller binaries, live content swaps.
+            </p>
+            <ul class="chamber-bullets">
+              <li>CDN / signed lazy URLs</li>
+              <li>Versioned manifests</li>
+              <li>Per-environment namespaces</li>
+            </ul>
+            <p class="chamber-caption">
+              Cargo waits in the vault — load it only when players need it.
+            </p>
+          </div>
+          <div class="chamber-visual chamber-visual--blend">
+            <div class="vault-glow" aria-hidden="true"></div>
+            <img
+              class="chamber-ring"
+              src="../assets/spell_ring_transparent.png"
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              class="chamber-char"
+              src="../assets/orc_storage-transparent.webp"
+              alt="Orc opening a treasure chest of vaulted assets"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="war-table"
+        class="chamber chamber--ember chamber--flip"
+        data-chamber
+        data-war
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">War Table</p>
+            <h2 class="chamber-title">Competition without rank ops</h2>
+            <p class="chamber-body">
+              Configurable boards, secure submit, Top N and Around Me —
+              Redis-speed ranks without standing up your own service.
+            </p>
+            <ul class="chamber-bullets">
+              <li>Global, friends, regional boards</li>
+              <li>Seasonal resets</li>
+              <li>Live placement updates</li>
+            </ul>
+            <div class="war-board" data-war-board aria-live="polite">
+              <span class="war-board-label">Your rank</span>
+              <span class="war-board-rank" data-war-rank>#128</span>
+              <div class="war-board-ticks" data-war-ticks aria-hidden="true">
+                <span></span><span></span><span></span><span></span
+                ><span></span>
+              </div>
+            </div>
+            <button type="button" class="chamber-action chamber-action--ember" data-war-submit>
+              SUBMIT SCORE
+            </button>
+            <p class="chamber-caption" data-war-caption>
+              Demo board — submit to climb the ranks.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <img
+              class="chamber-char"
+              src="../assets/orc_pvp-transparent.png"
+              alt="Orcs clashing in competitive battle"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="treasury"
+        class="chamber chamber--ember"
+        data-chamber
+        data-treasury
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Treasury</p>
+            <h2 class="chamber-title">
+              Gold leaves only when the forge says so
+            </h2>
+            <p class="chamber-body">
+              Server-authoritative balances, ledger, and Apple/Google receipt
+              verify before grants — economy you can trust.
+            </p>
+            <ul class="chamber-bullets">
+              <li>Guarded spend / grant</li>
+              <li>Transaction ledger</li>
+              <li>Server-side IAP verification</li>
+            </ul>
+            <div class="treasury-meter">
+              <span class="treasury-gold-wrap">
+                <span class="treasury-gold" data-treasury-gold>2,450</span>
+                <span
+                  class="treasury-ledger"
+                  data-treasury-ledger
+                  aria-live="polite"
+                ></span>
+              </span>
+              <span class="treasury-gold-label">gold</span>
+            </div>
+            <button type="button" class="chamber-action chamber-action--ember" data-treasury-grant>
+              VERIFY GRANT
+            </button>
+            <p class="chamber-caption">
+              Tap to verify a grant — ledger updates server-side.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <button
+              type="button"
+              class="chamber-char-btn"
+              data-treasury-grant
+              aria-label="Verify gold grant"
+            >
+              <img
+                class="chamber-char"
+                src="../assets/orc_payment-transparent.png"
+                alt="Orc holding a sack of gold from the treasury"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="codex"
+        class="chamber chamber--green chamber--flip"
+        data-chamber
+        data-codex
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Codex</p>
+            <h2 class="chamber-title">Your game's living catalog</h2>
+            <p class="chamber-body">
+              Schema-driven entities — stages, levels, weapons, promos, custom
+              types — versioned and ready for live push.
+            </p>
+            <ul class="chamber-bullets chamber-bullets--row chamber-bullets--cycle">
+              <li>
+                <button type="button" class="codex-tab is-active" data-codex-tab="stages">
+                  Stages
+                </button>
+              </li>
+              <li>
+                <button type="button" class="codex-tab" data-codex-tab="levels">
+                  User levels
+                </button>
+              </li>
+              <li>
+                <button type="button" class="codex-tab" data-codex-tab="weapons">
+                  Weapons
+                </button>
+              </li>
+              <li>
+                <button type="button" class="codex-tab" data-codex-tab="promos">
+                  Promotions
+                </button>
+              </li>
+              <li>
+                <button type="button" class="codex-tab" data-codex-tab="custom">
+                  Custom types
+                </button>
+              </li>
+            </ul>
+            <p class="chamber-caption" data-codex-caption>
+              Browsing: Stages — versioned and push-ready.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <span class="codex-glyph is-shown" data-codex-glyph>Stages</span>
+            <img
+              class="chamber-char"
+              src="../assets/orc_promo-transparent.png"
+              alt="Orc presenting a promo gift from the codex"
+              data-codex-char
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="command"
+        class="chamber chamber--green"
+        data-chamber
+        data-command
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Command</p>
+            <h2 class="chamber-title">One table for the whole backend</h2>
+            <p class="chamber-body">
+              Studio login, project keys, and a unified dashboard for every
+              module — not six tabs across six vendors.
+            </p>
+            <ul class="chamber-bullets chamber-bullets--command">
+              <li data-command-mod="keys">
+                <button type="button" class="command-mod" data-command-mod="keys">
+                  Project keys &amp; permissions
+                </button>
+              </li>
+              <li data-command-mod="dash">
+                <button type="button" class="command-mod" data-command-mod="dash">
+                  Unified module dashboard
+                </button>
+              </li>
+              <li data-command-mod="rev">
+                <button type="button" class="command-mod" data-command-mod="rev">
+                  Revision history
+                </button>
+              </li>
+            </ul>
+            <p class="chamber-caption" data-command-caption>
+              Hover a module — wake the console nodes.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <div class="command-nodes" aria-hidden="true">
+              <span class="command-node" data-node="keys">Keys</span>
+              <span class="command-node" data-node="dash">Dash</span>
+              <span class="command-node" data-node="rev">Rev</span>
+            </div>
+            <img
+              class="chamber-char"
+              src="../assets/orc_management-transparent.webp"
+              alt="Management orc at the command table"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="live-pulse"
+        class="chamber chamber--green chamber--flip"
+        data-chamber
+        data-publish-chamber
+      >
+        <div class="chamber-broadcast" data-publish-wave aria-hidden="true"></div>
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Live Pulse</p>
+            <h2 class="chamber-title">Strike once — Live clients feel it</h2>
+            <p class="chamber-body">
+              Publish a revision and subscribed clients pick up the new shape of
+              the game — delta refetch, rollback, env-scoped.
+            </p>
+            <div class="pulse-sync">
+              <span class="pulse-sync-count" data-publish-clients>0</span>
+              <span class="pulse-sync-label">clients synced</span>
+            </div>
+            <button
+              type="button"
+              class="main-button chamber-publish"
+              data-publish
+            >
+              PUBLISH
+            </button>
+            <p class="chamber-caption" data-publish-caption>
+              Demo pulse — no live clients harmed.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <img
+              class="chamber-char"
+              src="../assets/orc_real_live_updates-transparent.webp"
+              alt="Orc striking the live pulse anvil"
+              data-publish-char
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="oracle"
+        class="chamber chamber--green"
+        data-chamber
+        data-oracle
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Oracle</p>
+            <h2 class="chamber-title">See what players do. Act on it.</h2>
+            <p class="chamber-body">
+              Event ingest, funnels, and economy views — plus AI summaries and
+              anomaly flags so you can change the codex and push live.
+            </p>
+            <button type="button" class="chamber-action" data-oracle-whisper>
+              WHISPER
+            </button>
+            <p class="chamber-caption" data-oracle-caption>
+              Whisper a new reading — the oracle speaks near the forge.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <p
+              class="oracle-whisper"
+              data-oracle-insight
+              aria-live="polite"
+            ></p>
+            <img
+              class="chamber-char"
+              src="../assets/orc_analytics-transparent.webp"
+              alt="Oracle orc reading player insights"
+              data-oracle-char
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer" class="footer">
+      <img
+        class="footer-bg-image"
+        src="../assets/footer_bg.webp"
+        alt="footer bg image"
+      />
+      <div class="footer-content">
+        <div class="footer-main">
+          <img
+            class="footer-logo"
+            src="../assets/simple-logo-transparent.png"
+            alt="ForgeX"
+          />
+          <h2 class="footer-headline">Ready to forge your backend?</h2>
+          <p class="footer-tagline">
+            Focus on your game, we'll handle the backend.
+            <br />
+            Start building your game backend with ForgeX very soon.
+          </p>
+          <div class="footer-actions">
+            <a class="main-button footer-cta" href="index.html#wishlist"
+              >JOIN US NOW</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-nav">
+        <div class="footer-link-col">
+          <h3>Explore</h3>
+          <a href="index.html#services">Services</a>
+          <a href="index.html#about">About</a>
+          <a href="index.html#wishlist">Wishlist</a>
+        </div>
+        <div class="footer-link-col">
+          <h3>Connect</h3>
+          <a href="#" aria-label="Discord">Discord</a>
+          <a href="#" aria-label="X">X</a>
+          <a href="#" aria-label="GitHub">GitHub</a>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <p class="footer-copy">&copy; 2026 ForgeX. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const reduceMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        /* Identity — portal unlock */
+        (function () {
+          const section = document.querySelector("[data-portal]");
+          if (!section) return;
+          const label = section.querySelector("[data-portal-label]");
+          const caption = section.querySelector("[data-portal-caption]");
+          const triggers = section.querySelectorAll("[data-portal-enter]");
+          let forged = false;
+
+          function enter() {
+            if (forged) return;
+            forged = true;
+            section.classList.add("is-portal-open");
+            if (label) label.textContent = "Session forged";
+            if (caption) {
+              caption.textContent = "JWT session live — profile travels with the player.";
+            }
+            triggers.forEach(function (el) {
+              if (el.tagName === "BUTTON" && el.classList.contains("chamber-action")) {
+                el.textContent = "ENTERED";
+                el.disabled = true;
+              }
+            });
+            if (!reduceMotion) {
+              window.setTimeout(function () {
+                section.classList.remove("is-portal-shimmer");
+                void section.offsetWidth;
+                section.classList.add("is-portal-shimmer");
+              }, 0);
+            }
+          }
+
+          triggers.forEach(function (el) {
+            el.addEventListener("click", enter);
+          });
+        })();
+
+        /* Two Realms — forge heat */
+        (function () {
+          const CAPTIONS = {
+            dev: "Practice forge — safe iteration, sealed from production players.",
+            live: "Live forge — production keys, data, and players only.",
+          };
+
+          document.querySelectorAll(".realm-toggle").forEach(function (toggle) {
+            const section = toggle.closest(".chamber");
+            const caption = section
+              ? section.querySelector("[data-realm-caption]")
+              : null;
+            const buttons = toggle.querySelectorAll("[data-realm]");
+
+            buttons.forEach(function (btn) {
+              btn.addEventListener("click", function () {
+                const realm = btn.getAttribute("data-realm");
+                buttons.forEach(function (b) {
+                  const on = b === btn;
+                  b.classList.toggle("is-active", on);
+                  b.setAttribute("aria-pressed", on ? "true" : "false");
+                });
+                if (section) {
+                  section.classList.toggle("chamber--live", realm === "live");
+                  section.classList.toggle("is-realm-live", realm === "live");
+                  if (!reduceMotion) {
+                    section.classList.remove("is-realm-pulse");
+                    void section.offsetWidth;
+                    section.classList.add("is-realm-pulse");
+                    window.setTimeout(function () {
+                      section.classList.remove("is-realm-pulse");
+                    }, 700);
+                  }
+                }
+                if (caption && CAPTIONS[realm]) {
+                  caption.textContent = CAPTIONS[realm];
+                }
+              });
+            });
+          });
+        })();
+
+        /* War Table — rank climb */
+        (function () {
+          const section = document.querySelector("[data-war]");
+          if (!section) return;
+          const rankEl = section.querySelector("[data-war-rank]");
+          const board = section.querySelector("[data-war-board]");
+          const caption = section.querySelector("[data-war-caption]");
+          const btn = section.querySelector("[data-war-submit]");
+          const char = section.querySelector(".chamber-char");
+          const ranks = [128, 87, 41, 12];
+          const ticks = section.querySelectorAll("[data-war-ticks] span");
+          let step = 0;
+          let animating = false;
+
+          function paintTicks() {
+            ticks.forEach(function (tick, i) {
+              tick.classList.toggle("is-on", i < step);
+            });
+          }
+
+          function animateRank(from, to, done) {
+            if (reduceMotion || !rankEl) {
+              if (rankEl) rankEl.textContent = "#" + to;
+              if (done) done();
+              return;
+            }
+            const start = performance.now();
+            const duration = 420;
+            function tick(now) {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              const value = Math.round(from + (to - from) * eased);
+              rankEl.textContent = "#" + value;
+              if (t < 1) {
+                requestAnimationFrame(tick);
+              } else if (done) {
+                done();
+              }
+            }
+            requestAnimationFrame(tick);
+          }
+
+          function flashBoard() {
+            if (!board || reduceMotion) return;
+            board.classList.remove("is-flash");
+            void board.offsetWidth;
+            board.classList.add("is-flash");
+            window.setTimeout(function () {
+              board.classList.remove("is-flash");
+            }, 550);
+          }
+
+          function submit() {
+            if (animating) return;
+            if (step >= ranks.length - 1) {
+              step = 0;
+              if (rankEl) rankEl.textContent = "#" + ranks[0];
+              if (caption) {
+                caption.textContent = "Board reset — submit again to climb.";
+              }
+              section.classList.remove("is-war-climbed");
+              paintTicks();
+              return;
+            }
+            animating = true;
+            const from = ranks[step];
+            step += 1;
+            const next = ranks[step];
+            section.classList.add("is-war-climbed");
+            paintTicks();
+            flashBoard();
+            if (caption) {
+              caption.textContent =
+                next === 12
+                  ? "Top tier — Around Me updated live."
+                  : "Score accepted — climbing to #" + next + ".";
+            }
+            if (char && !reduceMotion) {
+              char.classList.remove("is-clashing");
+              void char.offsetWidth;
+              char.classList.add("is-clashing");
+              window.setTimeout(function () {
+                char.classList.remove("is-clashing");
+              }, 500);
+            }
+            animateRank(from, next, function () {
+              animating = false;
+            });
+          }
+
+          if (btn) btn.addEventListener("click", submit);
+        })();
+
+        /* Treasury — ledger grant */
+        (function () {
+          const section = document.querySelector("[data-treasury]");
+          if (!section) return;
+          const goldEl = section.querySelector("[data-treasury-gold]");
+          const ledger = section.querySelector("[data-treasury-ledger]");
+          const triggers = section.querySelectorAll("[data-treasury-grant]");
+          let gold = 2450;
+          let busy = false;
+
+          function format(n) {
+            return n.toLocaleString("en-US");
+          }
+
+          function grant() {
+            if (busy) return;
+            busy = true;
+            const amount = 500;
+            const from = gold;
+            gold += amount;
+            if (ledger) {
+              ledger.textContent = "+" + amount + " verified";
+              ledger.classList.add("is-flash");
+            }
+            const char = section.querySelector(".chamber-char");
+            if (char && !reduceMotion) {
+              char.classList.remove("is-granting");
+              void char.offsetWidth;
+              char.classList.add("is-granting");
+              window.setTimeout(function () {
+                char.classList.remove("is-granting");
+              }, 500);
+            }
+
+            if (reduceMotion) {
+              if (goldEl) goldEl.textContent = format(gold);
+              window.setTimeout(function () {
+                if (ledger) {
+                  ledger.textContent = "";
+                  ledger.classList.remove("is-flash");
+                }
+                busy = false;
+              }, 1200);
+              return;
+            }
+
+            const start = performance.now();
+            const duration = 520;
+            function tick(now) {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              if (goldEl) {
+                goldEl.textContent = format(Math.round(from + amount * eased));
+              }
+              if (t < 1) {
+                requestAnimationFrame(tick);
+              } else {
+                window.setTimeout(function () {
+                  if (ledger) {
+                    ledger.textContent = "";
+                    ledger.classList.remove("is-flash");
+                  }
+                  busy = false;
+                }, 900);
+              }
+            }
+            requestAnimationFrame(tick);
+          }
+
+          triggers.forEach(function (el) {
+            el.addEventListener("click", grant);
+          });
+          if (goldEl) goldEl.textContent = format(gold);
+        })();
+
+        /* Codex — catalog cycle */
+        (function () {
+          const section = document.querySelector("[data-codex]");
+          if (!section) return;
+          const tabs = section.querySelectorAll("[data-codex-tab]");
+          const caption = section.querySelector("[data-codex-caption]");
+          const glyph = section.querySelector("[data-codex-glyph]");
+          const captions = {
+            stages: "Browsing: Stages — versioned and push-ready.",
+            levels: "Browsing: User levels — XP curves live in the codex.",
+            weapons: "Browsing: Weapons — schema-driven loadouts.",
+            promos: "Browsing: Promotions — timed packs ready to ship.",
+            custom: "Browsing: Custom types — your game's own entities.",
+          };
+          const glyphs = {
+            stages: "Stages",
+            levels: "Levels",
+            weapons: "Weapons",
+            promos: "Promos",
+            custom: "Custom",
+          };
+
+          tabs.forEach(function (tab) {
+            tab.addEventListener("click", function () {
+              const key = tab.getAttribute("data-codex-tab");
+              tabs.forEach(function (t) {
+                t.classList.toggle("is-active", t === tab);
+              });
+              section.setAttribute("data-codex-active", key || "stages");
+              if (caption && captions[key]) caption.textContent = captions[key];
+
+              if (glyph) {
+                glyph.classList.remove("is-shown");
+                window.setTimeout(
+                  function () {
+                    glyph.textContent = glyphs[key] || "Stages";
+                    glyph.classList.add("is-shown");
+                  },
+                  reduceMotion ? 0 : 160,
+                );
+              }
+
+              if (!reduceMotion) {
+                section.classList.remove("is-codex-flash");
+                void section.offsetWidth;
+                section.classList.add("is-codex-flash");
+                window.setTimeout(function () {
+                  section.classList.remove("is-codex-flash");
+                }, 450);
+              }
+            });
+          });
+        })();
+
+        /* Command — module nodes */
+        (function () {
+          const section = document.querySelector("[data-command]");
+          if (!section) return;
+          const mods = section.querySelectorAll(".command-mod");
+          const caption = section.querySelector("[data-command-caption]");
+          const labels = {
+            keys: "Keys console online — permissions scoped to the project.",
+            dash: "Dashboard lit — every module on one table.",
+            rev: "Revision history awake — roll back when the forge misfires.",
+          };
+
+          function setActive(key) {
+            section.setAttribute("data-command-active", key || "");
+            section.querySelectorAll(".command-node").forEach(function (node) {
+              node.classList.toggle(
+                "is-lit",
+                node.getAttribute("data-node") === key,
+              );
+            });
+            mods.forEach(function (m) {
+              m.classList.toggle(
+                "is-active",
+                m.getAttribute("data-command-mod") === key,
+              );
+            });
+            if (caption) {
+              caption.textContent = key
+                ? labels[key]
+                : "Hover a module — wake the console nodes.";
+            }
+          }
+
+          mods.forEach(function (mod) {
+            const key = mod.getAttribute("data-command-mod");
+            mod.addEventListener("mouseenter", function () {
+              setActive(key);
+            });
+            mod.addEventListener("focus", function () {
+              setActive(key);
+            });
+            mod.addEventListener("click", function () {
+              setActive(key);
+            });
+          });
+
+          section.addEventListener("mouseleave", function () {
+            if (document.activeElement && section.contains(document.activeElement)) {
+              return;
+            }
+            setActive("");
+          });
+        })();
+
+        /* Live Pulse — publish broadcast */
+        (function () {
+          document.querySelectorAll("[data-publish]").forEach(function (btn) {
+            const section = btn.closest(".chamber");
+            const wave = section
+              ? section.querySelector("[data-publish-wave]")
+              : null;
+            const caption = section
+              ? section.querySelector("[data-publish-caption]")
+              : null;
+            const char = section
+              ? section.querySelector("[data-publish-char]")
+              : null;
+            const clients = section
+              ? section.querySelector("[data-publish-clients]")
+              : null;
+            let publishing = false;
+
+            btn.addEventListener("click", function () {
+              if (publishing) return;
+              publishing = true;
+
+              if (wave) {
+                wave.classList.remove("is-broadcasting");
+                void wave.offsetWidth;
+                wave.classList.add("is-broadcasting");
+              }
+              if (char && !reduceMotion) {
+                char.classList.remove("is-anvil-hit");
+                void char.offsetWidth;
+                char.classList.add("is-anvil-hit");
+                window.setTimeout(function () {
+                  char.classList.remove("is-anvil-hit");
+                }, 520);
+              }
+
+              const target = 128 + Math.floor(Math.random() * 40);
+              if (clients) {
+                if (reduceMotion) {
+                  clients.textContent = String(target);
+                } else {
+                  const start = performance.now();
+                  const duration = 900;
+                  function tick(now) {
+                    const t = Math.min(1, (now - start) / duration);
+                    clients.textContent = String(Math.round(target * t));
+                    if (t < 1) requestAnimationFrame(tick);
+                  }
+                  requestAnimationFrame(tick);
+                }
+              }
+
+              if (caption) {
+                caption.textContent =
+                  "Revision published — Live clients updating.";
+              }
+
+              window.setTimeout(function () {
+                if (wave) wave.classList.remove("is-broadcasting");
+                if (caption) {
+                  caption.textContent = "Demo pulse — no live clients harmed.";
+                }
+                publishing = false;
+              }, 2400);
+            });
+          });
+        })();
+
+        /* Oracle — whisper typewriter */
+        (function () {
+          const section = document.querySelector("[data-oracle]");
+          if (!section) return;
+          const whisper = section.querySelector("[data-oracle-insight]");
+          const btn = section.querySelector("[data-oracle-whisper]");
+          const char = section.querySelector("[data-oracle-char]");
+          const insights = [
+            "Stage 7 drop-off up 22% since Promo Pack landed.",
+            "Day-3 retention spiked 8% after economy patch.",
+            "Anomaly: gold sinks lagging grants in Live region EU.",
+            "Whisper: friends board engagement up 14% this hour.",
+            "Session length climbing — forge heat looks healthy.",
+          ];
+          let index = -1;
+          let typing = false;
+          let typeTimer = null;
+
+          if (!whisper || !btn) return;
+
+          function clearType() {
+            if (typeTimer) {
+              window.clearTimeout(typeTimer);
+              typeTimer = null;
+            }
+          }
+
+          function typeText(text) {
+            clearType();
+            whisper.textContent = "";
+            whisper.classList.add("is-visible", "is-typing");
+            if (reduceMotion) {
+              whisper.textContent = text;
+              whisper.classList.remove("is-typing");
+              typing = false;
+              return;
+            }
+            let i = 0;
+            function step() {
+              i += 1;
+              whisper.textContent = text.slice(0, i);
+              if (i < text.length) {
+                typeTimer = window.setTimeout(step, 22);
+              } else {
+                whisper.classList.remove("is-typing");
+                typing = false;
+                typeTimer = null;
+              }
+            }
+            step();
+          }
+
+          function whisperNext() {
+            if (typing) return;
+            typing = true;
+            index = (index + 1) % insights.length;
+            const next = insights[index];
+
+            if (char && !reduceMotion) {
+              char.classList.remove("is-reading");
+              void char.offsetWidth;
+              char.classList.add("is-reading");
+              window.setTimeout(function () {
+                char.classList.remove("is-reading");
+              }, 480);
+            }
+
+            if (whisper.classList.contains("is-visible") && !reduceMotion) {
+              whisper.classList.remove("is-visible");
+              window.setTimeout(function () {
+                typeText(next);
+              }, 280);
+            } else {
+              typeText(next);
+            }
+          }
+
+          btn.addEventListener("click", whisperNext);
+        })();
+
+        /* Scroll reveal */
+        (function () {
+          const chambers = document.querySelectorAll("[data-chamber]");
+          if (!chambers.length || !("IntersectionObserver" in window)) {
+            chambers.forEach(function (el) {
+              el.classList.add("is-visible");
+            });
+            return;
+          }
+
+          const io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              });
+            },
+            { threshold: 0.18, rootMargin: "0px 0px -8% 0px" },
+          );
+
+          chambers.forEach(function (el) {
+            io.observe(el);
+          });
+        })();
+      })();
+    </script>
+  </body>
+</html>

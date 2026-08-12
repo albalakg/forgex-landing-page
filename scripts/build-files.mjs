@@ -9,16 +9,31 @@ const assetsDir = join(root, 'assets');
 await rm(dist, { recursive: true, force: true });
 await mkdir(join(dist, 'assets'), { recursive: true });
 
-const rewrite = (text) => text.replaceAll('../assets/', 'assets/');
+const rewrite = (text) =>
+  text
+    .replaceAll('../assets/', 'assets/')
+    .replaceAll('../src/favicon.svg', './favicon.svg');
 
-const html = rewrite(await readFile(join(root, 'files/index.html'), 'utf8'));
+const indexHtml = rewrite(await readFile(join(root, 'files/index.html'), 'utf8'));
+const servicesHtml = rewrite(
+  await readFile(join(root, 'files/services.html'), 'utf8'),
+);
 const css = rewrite(await readFile(join(root, 'files/style.css'), 'utf8'));
 
-await writeFile(join(dist, 'index.html'), html);
+await writeFile(join(dist, 'index.html'), indexHtml);
+await writeFile(join(dist, 'services.html'), servicesHtml);
 await writeFile(join(dist, 'style.css'), css);
 
+try {
+  await copyFile(join(root, 'src/favicon.svg'), join(dist, 'favicon.svg'));
+} catch {
+  /* optional */
+}
+
 const refs = new Set(
-  [...`${html}\n${css}`.matchAll(/assets\/([^"'?\s)#]+)/g)].map((m) => m[1]),
+  [...`${indexHtml}\n${servicesHtml}\n${css}`.matchAll(/assets\/([^"'?\s)#]+)/g)].map(
+    (m) => m[1],
+  ),
 );
 
 const missing = [];
@@ -31,7 +46,9 @@ for (const name of [...refs].sort()) {
 }
 
 const files = await readdir(join(dist, 'assets'));
-console.log(`dist ready: index.html, style.css, ${files.length} assets`);
+console.log(
+  `dist ready: index.html, services.html, style.css, ${files.length} assets`,
+);
 if (missing.length) {
   console.error('Missing assets:', missing.join(', '));
   process.exit(1);
