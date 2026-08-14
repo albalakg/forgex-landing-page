@@ -98,11 +98,11 @@ Single long page. One job per section. Rough scroll order:
 4. **Two Realms (Dev & Live)**
 5. **Vault — Storage & lazy assets**
 6. **War Table — Leaderboards**
-7. **Treasury — Economy & resources**
+7. **economy — Economy & resources**
 8. **Codex — Entities**
 9. **Command — Management system**
 10. **Live Pulse — Real-time config**
-11. **Oracle — Analytics + AI insights**
+11. **analytics — Analytics + AI insights**
 12. **Final summons — CTA**
 
 Optional thin footer: Docs, API, Pricing (if exists), Login, legal.
@@ -213,7 +213,7 @@ Visual: clash energy (green vs orange) supports “competitive” without needin
 
 ---
 
-### 6.7 Treasury — Economy & resources
+### 6.7 economy — Economy & resources
 
 **Asset:** `orc_payment-transparent.png`  
 **Product hook:** Server-authoritative balances, ledger, spend/grant, Apple/Google receipt verify before grants.
@@ -255,9 +255,9 @@ Screenshot of dashboard is optional later; for MVP landing, character + copy + 3
 
 ---
 
-### 6.11 Oracle — Analytics + AI insights
+### 6.11 analytics — Analytics + AI insights
 
-**Tone:** War-room oracle, not purple “AI magic.”  
+**Tone:** War-room analytics, not purple “AI magic.”  
 **Product hook:** Event ingest, funnels/economy views, AI summaries & anomaly flags.
 
 **Narrative:** See what players do. Hear what the data is whispering — then change the codex and push live.
@@ -284,11 +284,11 @@ CTA: **Start Building** (+ Docs). Envelope / wax-seal motif can dress the CTA wi
 | **Two realms** | Safe iteration, clean production | Dev/Live isolation + promote |
 | **Vault** | Content without binary bloat | Storage + lazy manifests |
 | **War table** | Ranks that scale | Leaderboards + Redis |
-| **Treasury** | Economy you can trust | Server balances + IAP verify |
+| **economy** | Economy you can trust | Server balances + IAP verify |
 | **Codex** | Game data as living entities | Stages, levels, weapons, promos, … |
 | **Command** | One place to run it | Management dashboard |
 | **Live pulse** | Change the game after ship | Config WS/SSE + revisions |
-| **Oracle** | Know + act | Analytics + AI insights |
+| **analytics** | Know + act | Analytics + AI insights |
 
 ---
 
@@ -365,9 +365,9 @@ Exact strings can iterate; pillars above must stay true.
 | Authentication & Identity | Identity |
 | Two Environments (Dev & Live) | Two Realms |
 | Storage, Lazy-Loaded Assets | Vault |
-| Analytics + AI Insights | Oracle |
+| Analytics + AI Insights | analytics |
 | Leaderboards | War Table |
-| Economy/Resources | Treasury |
+| Economy/Resources | economy |
 | Entity Support | Codex |
 | Management System | Command |
 | Real Live Updates for Configurations | Live Pulse |

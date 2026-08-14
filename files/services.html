@@ -38,14 +38,14 @@
 
     <main class="chambers">
       <section
-        id="identity"
+        id="authentication"
         class="chamber chamber--green"
         data-chamber
         data-portal
       >
         <div class="chamber-grid">
           <div class="chamber-copy">
-            <p class="chamber-label" data-portal-label>Identity</p>
+            <p class="chamber-label" data-portal-label>Authentication</p>
             <h1 class="chamber-title">Players enter in one tap</h1>
             <p class="chamber-body">
               Anonymous device login, social bind when they're ready, and
@@ -64,10 +64,10 @@
             </p>
           </div>
           <div class="chamber-visual">
-            <div class="portal-gate" aria-hidden="true">
+            <div class="chamber-portal-gate" aria-hidden="true">
               <div class="portal-bloom"></div>
               <svg
-                class="portal-gate-svg"
+                class="chamber-portal-gate-svg"
                 viewBox="0 0 200 200"
                 aria-hidden="true"
               >
@@ -91,27 +91,69 @@
                 />
               </svg>
             </div>
-            <button
-              type="button"
-              class="chamber-char-btn"
-              data-portal-enter
-              aria-label="Enter through the identity portal"
-            >
-              <img
-                class="chamber-char"
-                src="../assets/orc_welcome-transparent.png"
-                alt="ForgeX identity orc welcoming players"
-              />
-            </button>
+            <img
+              class="chamber-char"
+              src="../assets/orc_welcome-transparent.png"
+              alt="ForgeX identity orc welcoming players"
+            />
           </div>
         </div>
       </section>
 
       <section
+          id="leaderboards"
+          class="chamber chamber--ember"
+          data-chamber
+          data-leaderboards
+        >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Leaderboards</p>
+            <h2 class="chamber-title">Competition without rank ops</h2>
+            <p class="chamber-body">
+              Configurable boards, secure submit, Top N and Around Me —
+              Redis-speed ranks without standing up your own service.
+            </p>
+            <ul class="chamber-bullets">
+              <li>Global, friends, regional boards</li>
+              <li>Seasonal resets</li>
+              <li>Live placement updates</li>
+            </ul>
+            <div class="war-board" data-leaderboards-board aria-live="polite">
+              <span class="war-board-label">Your rank</span>
+              <span class="war-board-rank" data-leaderboards-rank>#128</span>
+              <div class="war-board-ticks" data-leaderboards-ticks aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <button type="button" class="chamber-action chamber-action--ember" data-leaderboards-submit>
+              SUBMIT SCORE
+            </button>
+            <p class="chamber-caption" data-leaderboards-caption>
+              Demo board — submit to climb the ranks.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <img
+              class="chamber-char"
+
+              src="../assets/orc_leaderboards-transparent.webp"
+              alt="Orcs clashing in competitive battle"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- <section
         id="two-realms"
         class="chamber chamber--green chamber--flip"
         data-chamber
       >
+        <div class="realm-atmosphere" aria-hidden="true">
+          <div class="realm-layer realm-layer--green"></div>
+          <div class="realm-layer realm-layer--orange"></div>
+          <div class="realm-wipe-line"></div>
+        </div>
         <div class="chamber-grid">
           <div class="chamber-copy">
             <p class="chamber-label">Two Realms</p>
@@ -161,7 +203,7 @@
             />
           </div>
         </div>
-      </section>
+      </section> -->
 
       <section
         id="vault"
@@ -187,74 +229,73 @@
           </div>
           <div class="chamber-visual chamber-visual--blend">
             <div class="vault-glow" aria-hidden="true"></div>
-            <img
+            <!-- <img
               class="chamber-ring"
               src="../assets/spell_ring_transparent.png"
               alt=""
               aria-hidden="true"
-            />
+            /> -->
             <img
               class="chamber-char"
               src="../assets/orc_storage-transparent.webp"
               alt="Orc opening a treasure chest of vaulted assets"
             />
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="war-table"
-        class="chamber chamber--ember chamber--flip"
-        data-chamber
-        data-war
-      >
-        <div class="chamber-grid">
-          <div class="chamber-copy">
-            <p class="chamber-label">War Table</p>
-            <h2 class="chamber-title">Competition without rank ops</h2>
-            <p class="chamber-body">
-              Configurable boards, secure submit, Top N and Around Me —
-              Redis-speed ranks without standing up your own service.
-            </p>
-            <ul class="chamber-bullets">
-              <li>Global, friends, regional boards</li>
-              <li>Seasonal resets</li>
-              <li>Live placement updates</li>
-            </ul>
-            <div class="war-board" data-war-board aria-live="polite">
-              <span class="war-board-label">Your rank</span>
-              <span class="war-board-rank" data-war-rank>#128</span>
-              <div class="war-board-ticks" data-war-ticks aria-hidden="true">
-                <span></span><span></span><span></span><span></span
-                ><span></span>
-              </div>
-            </div>
-            <button type="button" class="chamber-action chamber-action--ember" data-war-submit>
-              SUBMIT SCORE
-            </button>
-            <p class="chamber-caption" data-war-caption>
-              Demo board — submit to climb the ranks.
-            </p>
-          </div>
-          <div class="chamber-visual">
             <img
-              class="chamber-char"
-              src="../assets/orc_pvp-transparent.png"
-              alt="Orcs clashing in competitive battle"
+              class="chamber-char vault-char-glow"
+              src="../assets/orc_storage-transparent-lighted.webp"
+              alt=""
+              aria-hidden="true"
             />
           </div>
         </div>
       </section>
 
       <section
-        id="treasury"
-        class="chamber chamber--ember"
+        id="analytics"
+        class="chamber chamber--ember chamber--flip"
         data-chamber
-        data-treasury
+        data-analytics
       >
         <div class="chamber-grid">
           <div class="chamber-copy">
-            <p class="chamber-label">Treasury</p>
+            <p class="chamber-label">Analytics</p>
+            <h2 class="chamber-title">See what players do. Act on it.</h2>
+            <p class="chamber-body">
+              Event ingest, funnels, and economy views — plus AI summaries and
+              anomaly flags so you can change the codex and push live.
+            </p>
+            <button type="button" class="chamber-action" data-analytics-whisper>
+              WHISPER
+            </button>
+            <p class="chamber-caption" data-analytics-caption>
+              Whisper a new reading — the analytics speaks near the forge.
+            </p>
+          </div>
+          <div class="chamber-visual">
+            <p
+              class="analytics-whisper"
+              data-analytics-insight
+              aria-live="polite"
+            ></p>
+            <img
+              class="chamber-char"
+              src="../assets/orc_analytics-transparent.webp"
+              alt="analytics orc reading player insights"
+              data-analytics-char
+            />
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="economy"
+        class="chamber chamber--green chamber--flip"
+        data-chamber
+        data-economy
+      >
+        <div class="chamber-grid">
+          <div class="chamber-copy">
+            <p class="chamber-label">Economy</p>
             <h2 class="chamber-title">
               Gold leaves only when the forge says so
             </h2>
@@ -267,19 +308,19 @@
               <li>Transaction ledger</li>
               <li>Server-side IAP verification</li>
             </ul>
-            <div class="treasury-meter">
-              <span class="treasury-gold-wrap">
-                <span class="treasury-gold" data-treasury-gold>2,450</span>
+            <div class="economy-meter">
+              <span class="economy-gold-wrap">
+                <span class="economy-gold" data-economy-gold>2,450</span>
                 <span
-                  class="treasury-ledger"
-                  data-treasury-ledger
+                  class="economy-ledger"
+                  data-economy-ledger
                   aria-live="polite"
                 ></span>
               </span>
-              <span class="treasury-gold-label">gold</span>
+              <span class="economy-gold-label">gold</span>
             </div>
-            <button type="button" class="chamber-action chamber-action--ember" data-treasury-grant>
-              VERIFY GRANT
+            <button type="button" class="chamber-action" data-economy-grant>
+              Close a Deal
             </button>
             <p class="chamber-caption">
               Tap to verify a grant — ledger updates server-side.
@@ -289,13 +330,13 @@
             <button
               type="button"
               class="chamber-char-btn"
-              data-treasury-grant
+              data-economy-grant
               aria-label="Verify gold grant"
             >
               <img
                 class="chamber-char"
                 src="../assets/orc_payment-transparent.png"
-                alt="Orc holding a sack of gold from the treasury"
+                alt="Orc holding a sack of gold from the economy"
               />
             </button>
           </div>
@@ -304,56 +345,32 @@
 
       <section
         id="codex"
-        class="chamber chamber--green chamber--flip"
+        class="chamber chamber--ember"
         data-chamber
-        data-codex
       >
         <div class="chamber-grid">
           <div class="chamber-copy">
-            <p class="chamber-label">Codex</p>
-            <h2 class="chamber-title">Your game's living catalog</h2>
+            <p class="chamber-label">Entity Support</p>
+            <h2 class="chamber-title">Model the objects that make your game</h2>
             <p class="chamber-body">
-              Schema-driven entities — stages, levels, weapons, promos, custom
-              types — versioned and ready for live push.
+              Define schemas, rules, and sync for stages, levels, weapons,
+              promos, and custom types — without locking into a rigid template.
             </p>
-            <ul class="chamber-bullets chamber-bullets--row chamber-bullets--cycle">
-              <li>
-                <button type="button" class="codex-tab is-active" data-codex-tab="stages">
-                  Stages
-                </button>
-              </li>
-              <li>
-                <button type="button" class="codex-tab" data-codex-tab="levels">
-                  User levels
-                </button>
-              </li>
-              <li>
-                <button type="button" class="codex-tab" data-codex-tab="weapons">
-                  Weapons
-                </button>
-              </li>
-              <li>
-                <button type="button" class="codex-tab" data-codex-tab="promos">
-                  Promotions
-                </button>
-              </li>
-              <li>
-                <button type="button" class="codex-tab" data-codex-tab="custom">
-                  Custom types
-                </button>
-              </li>
+            <ul class="chamber-bullets">
+              <li>Flexible entity schemas for custom game objects</li>
+              <li>Server-authoritative rules and validation</li>
+              <li>Sync state across clients and sessions</li>
+              <li>Extend entities as your game design evolves</li>
             </ul>
-            <p class="chamber-caption" data-codex-caption>
-              Browsing: Stages — versioned and push-ready.
+            <p class="chamber-caption">
+              Schema-driven entities — versioned and ready for live push.
             </p>
           </div>
           <div class="chamber-visual">
-            <span class="codex-glyph is-shown" data-codex-glyph>Stages</span>
             <img
               class="chamber-char"
-              src="../assets/orc_promo-transparent.png"
-              alt="Orc presenting a promo gift from the codex"
-              data-codex-char
+              src="../assets/orc_entity-transparent.webp"
+              alt="Orc presenting custom game entities"
             />
           </div>
         </div>
@@ -361,32 +378,32 @@
 
       <section
         id="command"
-        class="chamber chamber--green"
+        class="chamber chamber--green chamber--flip"
         data-chamber
         data-command
       >
         <div class="chamber-grid">
           <div class="chamber-copy">
-            <p class="chamber-label">Command</p>
-            <h2 class="chamber-title">One table for the whole backend</h2>
+            <p class="chamber-label">Management System</p>
+            <h2 class="chamber-title">Control your game from one dashboard</h2>
             <p class="chamber-body">
-              Studio login, project keys, and a unified dashboard for every
-              module — not six tabs across six vendors.
+              Configs, players, content tools, and live ops in one place —
+              designed for game teams, not generic admin panels.
             </p>
             <ul class="chamber-bullets chamber-bullets--command">
               <li data-command-mod="keys">
                 <button type="button" class="command-mod" data-command-mod="keys">
-                  Project keys &amp; permissions
+                  Game configs &amp; remote settings
                 </button>
               </li>
               <li data-command-mod="dash">
                 <button type="button" class="command-mod" data-command-mod="dash">
-                  Unified module dashboard
+                  Players, tools &amp; live ops
                 </button>
               </li>
               <li data-command-mod="rev">
                 <button type="button" class="command-mod" data-command-mod="rev">
-                  Revision history
+                  Role-friendly workspace
                 </button>
               </li>
             </ul>
@@ -396,14 +413,14 @@
           </div>
           <div class="chamber-visual">
             <div class="command-nodes" aria-hidden="true">
-              <span class="command-node" data-node="keys">Keys</span>
-              <span class="command-node" data-node="dash">Dash</span>
-              <span class="command-node" data-node="rev">Rev</span>
+              <span class="command-node" data-node="keys">Cfg</span>
+              <span class="command-node" data-node="dash">Ops</span>
+              <span class="command-node" data-node="rev">Team</span>
             </div>
             <img
               class="chamber-char"
               src="../assets/orc_management-transparent.webp"
-              alt="Management orc at the command table"
+              alt="Management System orc at the dashboard"
             />
           </div>
         </div>
@@ -411,18 +428,17 @@
 
       <section
         id="live-pulse"
-        class="chamber chamber--green chamber--flip"
+        class="chamber chamber--ember"
         data-chamber
         data-publish-chamber
       >
-        <div class="chamber-broadcast" data-publish-wave aria-hidden="true"></div>
         <div class="chamber-grid">
           <div class="chamber-copy">
-            <p class="chamber-label">Live Pulse</p>
-            <h2 class="chamber-title">Strike once — Live clients feel it</h2>
+            <p class="chamber-label">Real Live Updates</p>
+            <h2 class="chamber-title">Push changes players feel instantly</h2>
             <p class="chamber-body">
-              Publish a revision and subscribed clients pick up the new shape of
-              the game — delta refetch, rollback, env-scoped.
+              Real-time sync across devices — publish configs and content so
+              live ops land now, not on the next app restart.
             </p>
             <div class="pulse-sync">
               <span class="pulse-sync-count" data-publish-clients>0</span>
@@ -440,52 +456,18 @@
             </p>
           </div>
           <div class="chamber-visual">
+            <div class="chamber-broadcast" data-publish-wave aria-hidden="true"></div>
             <img
               class="chamber-char"
               src="../assets/orc_real_live_updates-transparent.webp"
-              alt="Orc striking the live pulse anvil"
+              alt="Orc publishing real live updates"
               data-publish-char
             />
           </div>
         </div>
       </section>
 
-      <section
-        id="oracle"
-        class="chamber chamber--green"
-        data-chamber
-        data-oracle
-      >
-        <div class="chamber-grid">
-          <div class="chamber-copy">
-            <p class="chamber-label">Oracle</p>
-            <h2 class="chamber-title">See what players do. Act on it.</h2>
-            <p class="chamber-body">
-              Event ingest, funnels, and economy views — plus AI summaries and
-              anomaly flags so you can change the codex and push live.
-            </p>
-            <button type="button" class="chamber-action" data-oracle-whisper>
-              WHISPER
-            </button>
-            <p class="chamber-caption" data-oracle-caption>
-              Whisper a new reading — the oracle speaks near the forge.
-            </p>
-          </div>
-          <div class="chamber-visual">
-            <p
-              class="oracle-whisper"
-              data-oracle-insight
-              aria-live="polite"
-            ></p>
-            <img
-              class="chamber-char"
-              src="../assets/orc_analytics-transparent.webp"
-              alt="Oracle orc reading player insights"
-              data-oracle-char
-            />
-          </div>
-        </div>
-      </section>
+      
     </main>
 
     <footer id="footer" class="footer">
@@ -584,6 +566,7 @@
             dev: "Practice forge — safe iteration, sealed from production players.",
             live: "Live forge — production keys, data, and players only.",
           };
+          const WIPE_MS = 850;
 
           document.querySelectorAll(".realm-toggle").forEach(function (toggle) {
             const section = toggle.closest(".chamber");
@@ -591,6 +574,7 @@
               ? section.querySelector("[data-realm-caption]")
               : null;
             const buttons = toggle.querySelectorAll("[data-realm]");
+            let wipeTimer = null;
 
             buttons.forEach(function (btn) {
               btn.addEventListener("click", function () {
@@ -601,9 +585,17 @@
                   b.setAttribute("aria-pressed", on ? "true" : "false");
                 });
                 if (section) {
-                  section.classList.toggle("chamber--live", realm === "live");
-                  section.classList.toggle("is-realm-live", realm === "live");
-                  if (!reduceMotion) {
+                  const toLive = realm === "live";
+                  const already =
+                    section.classList.contains("is-realm-live") === toLive;
+                  section.classList.toggle("chamber--live", toLive);
+                  section.classList.toggle("is-realm-live", toLive);
+                  if (!reduceMotion && !already) {
+                    section.classList.add("is-realm-wiping");
+                    window.clearTimeout(wipeTimer);
+                    wipeTimer = window.setTimeout(function () {
+                      section.classList.remove("is-realm-wiping");
+                    }, WIPE_MS);
                     section.classList.remove("is-realm-pulse");
                     void section.offsetWidth;
                     section.classList.add("is-realm-pulse");
@@ -620,17 +612,17 @@
           });
         })();
 
-        /* War Table — rank climb */
+        /* Leaderboards — rank climb */
         (function () {
-          const section = document.querySelector("[data-war]");
+          const section = document.querySelector("[data-leaderboards]");
           if (!section) return;
-          const rankEl = section.querySelector("[data-war-rank]");
-          const board = section.querySelector("[data-war-board]");
-          const caption = section.querySelector("[data-war-caption]");
-          const btn = section.querySelector("[data-war-submit]");
+          const rankEl = section.querySelector("[data-leaderboards-rank]");
+          const board = section.querySelector("[data-leaderboards-board]");
+          const caption = section.querySelector("[data-leaderboards-caption]");
+          const btn = section.querySelector("[data-leaderboards-submit]");
           const char = section.querySelector(".chamber-char");
           const ranks = [128, 87, 41, 12];
-          const ticks = section.querySelectorAll("[data-war-ticks] span");
+          const ticks = section.querySelectorAll("[data-leaderboards-ticks] span");
           let step = 0;
           let animating = false;
 
@@ -713,13 +705,13 @@
           if (btn) btn.addEventListener("click", submit);
         })();
 
-        /* Treasury — ledger grant */
+        /* economy — ledger grant */
         (function () {
-          const section = document.querySelector("[data-treasury]");
+          const section = document.querySelector("[data-economy]");
           if (!section) return;
-          const goldEl = section.querySelector("[data-treasury-gold]");
-          const ledger = section.querySelector("[data-treasury-ledger]");
-          const triggers = section.querySelectorAll("[data-treasury-grant]");
+          const goldEl = section.querySelector("[data-economy-gold]");
+          const ledger = section.querySelector("[data-economy-ledger]");
+          const triggers = section.querySelectorAll("[data-economy-grant]");
           let gold = 2450;
           let busy = false;
 
@@ -734,17 +726,8 @@
             const from = gold;
             gold += amount;
             if (ledger) {
-              ledger.textContent = "+" + amount + " verified";
+              ledger.textContent = "+" + amount;
               ledger.classList.add("is-flash");
-            }
-            const char = section.querySelector(".chamber-char");
-            if (char && !reduceMotion) {
-              char.classList.remove("is-granting");
-              void char.offsetWidth;
-              char.classList.add("is-granting");
-              window.setTimeout(function () {
-                char.classList.remove("is-granting");
-              }, 500);
             }
 
             if (reduceMotion) {
@@ -788,60 +771,6 @@
           if (goldEl) goldEl.textContent = format(gold);
         })();
 
-        /* Codex — catalog cycle */
-        (function () {
-          const section = document.querySelector("[data-codex]");
-          if (!section) return;
-          const tabs = section.querySelectorAll("[data-codex-tab]");
-          const caption = section.querySelector("[data-codex-caption]");
-          const glyph = section.querySelector("[data-codex-glyph]");
-          const captions = {
-            stages: "Browsing: Stages — versioned and push-ready.",
-            levels: "Browsing: User levels — XP curves live in the codex.",
-            weapons: "Browsing: Weapons — schema-driven loadouts.",
-            promos: "Browsing: Promotions — timed packs ready to ship.",
-            custom: "Browsing: Custom types — your game's own entities.",
-          };
-          const glyphs = {
-            stages: "Stages",
-            levels: "Levels",
-            weapons: "Weapons",
-            promos: "Promos",
-            custom: "Custom",
-          };
-
-          tabs.forEach(function (tab) {
-            tab.addEventListener("click", function () {
-              const key = tab.getAttribute("data-codex-tab");
-              tabs.forEach(function (t) {
-                t.classList.toggle("is-active", t === tab);
-              });
-              section.setAttribute("data-codex-active", key || "stages");
-              if (caption && captions[key]) caption.textContent = captions[key];
-
-              if (glyph) {
-                glyph.classList.remove("is-shown");
-                window.setTimeout(
-                  function () {
-                    glyph.textContent = glyphs[key] || "Stages";
-                    glyph.classList.add("is-shown");
-                  },
-                  reduceMotion ? 0 : 160,
-                );
-              }
-
-              if (!reduceMotion) {
-                section.classList.remove("is-codex-flash");
-                void section.offsetWidth;
-                section.classList.add("is-codex-flash");
-                window.setTimeout(function () {
-                  section.classList.remove("is-codex-flash");
-                }, 450);
-              }
-            });
-          });
-        })();
-
         /* Command — module nodes */
         (function () {
           const section = document.querySelector("[data-command]");
@@ -849,9 +778,9 @@
           const mods = section.querySelectorAll(".command-mod");
           const caption = section.querySelector("[data-command-caption]");
           const labels = {
-            keys: "Keys console online — permissions scoped to the project.",
-            dash: "Dashboard lit — every module on one table.",
-            rev: "Revision history awake — roll back when the forge misfires.",
+            keys: "Configs online — remote settings ready to ship.",
+            dash: "Ops desk lit — players, tools, and live controls in view.",
+            rev: "Team workspace awake — designers and ops on one dashboard.",
           };
 
           function setActive(key) {
@@ -964,13 +893,13 @@
           });
         })();
 
-        /* Oracle — whisper typewriter */
+        /* analytics — whisper typewriter */
         (function () {
-          const section = document.querySelector("[data-oracle]");
+          const section = document.querySelector("[data-analytics]");
           if (!section) return;
-          const whisper = section.querySelector("[data-oracle-insight]");
-          const btn = section.querySelector("[data-oracle-whisper]");
-          const char = section.querySelector("[data-oracle-char]");
+          const whisper = section.querySelector("[data-analytics-insight]");
+          const btn = section.querySelector("[data-analytics-whisper]");
+          const char = section.querySelector("[data-analytics-char]");
           const insights = [
             "Stage 7 drop-off up 22% since Promo Pack landed.",
             "Day-3 retention spiked 8% after economy patch.",

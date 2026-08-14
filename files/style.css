@@ -659,16 +659,17 @@ img, h1, h2, p {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 2rem;
     width: 100%;
-    height: 100%;
+    min-height: 100vh;
     padding: 10%;
     position: relative;
     z-index: 2;
 }
 
 .contact-content-left {
-    width: 60%;
-    height: 100%;
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -905,8 +906,9 @@ img, h1, h2, p {
 }
 
 .contact-content-right {
-    width: 50%;
-    height: 100%;
+    width: 40%;
+    max-width: 36rem;
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -916,7 +918,7 @@ img, h1, h2, p {
 .portal-gate {
     position: relative;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 800 / 1221;
 }
 
 .portal-gate-video {
@@ -937,7 +939,7 @@ img, h1, h2, p {
     z-index: 1;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
 }
 
@@ -1644,11 +1646,37 @@ img, h1, h2, p {
     scroll-margin-top: 5.5rem;
     padding: clamp(2.75rem, 5.5vw, 4.5rem) clamp(1.5rem, 6vw, 5rem);
     opacity: 0;
+    min-height: 70vh;
     transform: translateY(20px);
     transition:
         opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
         transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
         background-color 0.55s ease;
+}
+
+#leaderboards, #economy {
+    padding: 0;
+    position: relative;
+}
+
+#leaderboards .chamber-char {
+    width: 80%;
+    position: absolute;
+    bottom: 0;
+}
+
+#economy .chamber-char {
+    width: 140%;
+    position: absolute;
+    bottom: 0;
+}
+
+#analytics .chamber-char {
+    width: 100%;
+}
+
+#vault .chamber-char {
+    filter: unset;
 }
 
 .chamber.is-visible {
@@ -2015,7 +2043,6 @@ img, h1, h2, p {
 }
 
 .chamber-action:focus-visible,
-.codex-tab:focus-visible,
 .realm-toggle-btn:focus-visible,
 .command-mod:focus-visible {
     outline: 2px solid rgba(86, 227, 115, 0.65);
@@ -2049,7 +2076,7 @@ img, h1, h2, p {
 }
 
 /* ——— Identity portal — segmented rune arcs ——— */
-.portal-gate {
+.chamber-portal-gate {
     position: absolute;
     z-index: 0;
     inset: 0;
@@ -2059,7 +2086,7 @@ img, h1, h2, p {
     pointer-events: none;
 }
 
-.portal-gate-svg {
+.chamber-portal-gate-svg {
     width: min(88%, 560px);
     aspect-ratio: 1;
     overflow: visible;
@@ -2254,6 +2281,181 @@ img, h1, h2, p {
     }
 }
 
+/* ——— Two Realms — green ↔ orange wipe ——— */
+@property --wipe {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
+#two-realms {
+    --wipe: 0%;
+    --chamber-accent: var(--primary-color);
+    transition: --wipe 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#two-realms.is-realm-live,
+#two-realms.chamber--live {
+    --wipe: 100%;
+    --chamber-accent: var(--ember-color);
+    --chamber-glow: rgba(232, 93, 4, 0.16);
+    --chamber-glow-mid: rgba(232, 93, 4, 0.06);
+    --chamber-glow-soft: rgba(232, 93, 4, 0.02);
+}
+
+/* Keep a steady green chamber wash; color swap is the wipe layers */
+#two-realms::before {
+    background-color: #000;
+    background-image:
+        radial-gradient(
+            ellipse 95% 95% at var(--glow-x) 48%,
+            rgba(86, 227, 115, 0.14) 0%,
+            rgba(86, 227, 115, 0.05) 38%,
+            rgba(86, 227, 115, 0.018) 62%,
+            transparent 88%
+        ),
+        radial-gradient(
+            ellipse 140% 80% at 50% 110%,
+            rgba(255, 255, 255, 0.018) 0%,
+            transparent 58%
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.8 0 0 0 0 0.35 0 0 0 0.022 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: auto, auto, 180px 180px;
+}
+
+#two-realms:not(:last-child)::after {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(86, 227, 115, 0.28) 35%,
+        rgba(86, 227, 115, 0.35) 50%,
+        rgba(86, 227, 115, 0.28) 65%,
+        transparent 100%
+    );
+    transition: background 0.85s ease;
+}
+
+#two-realms.is-realm-live:not(:last-child)::after,
+#two-realms.chamber--live:not(:last-child)::after {
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(232, 93, 4, 0.28) 35%,
+        rgba(232, 93, 4, 0.4) 50%,
+        rgba(232, 93, 4, 0.28) 65%,
+        transparent 100%
+    );
+}
+
+.realm-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.realm-layer {
+    position: absolute;
+    inset: 0;
+}
+
+.realm-layer--green {
+    background:
+        radial-gradient(
+            ellipse 90% 85% at 28% 45%,
+            rgba(86, 227, 115, 0.28) 0%,
+            rgba(40, 140, 80, 0.1) 42%,
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse 70% 60% at 70% 70%,
+            rgba(86, 227, 115, 0.1) 0%,
+            transparent 65%
+        ),
+        linear-gradient(
+            160deg,
+            rgba(12, 36, 20, 0.72) 0%,
+            rgba(4, 12, 8, 0.35) 55%,
+            rgba(2, 8, 4, 0.15) 100%
+        );
+    z-index: 0;
+}
+
+.realm-layer--orange {
+    background:
+        radial-gradient(
+            ellipse 90% 85% at 72% 48%,
+            rgba(255, 120, 40, 0.32) 0%,
+            rgba(232, 93, 4, 0.12) 42%,
+            transparent 72%
+        ),
+        radial-gradient(
+            ellipse 70% 60% at 30% 70%,
+            rgba(232, 93, 4, 0.12) 0%,
+            transparent 65%
+        ),
+        linear-gradient(
+            200deg,
+            rgba(48, 16, 4, 0.78) 0%,
+            rgba(24, 8, 2, 0.4) 55%,
+            rgba(12, 4, 0, 0.18) 100%
+        );
+    z-index: 1;
+    /* Hidden on the right; expands left→right on LIVE */
+    clip-path: inset(0 calc(100% - var(--wipe)) 0 0);
+    transition: clip-path 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.realm-wipe-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--wipe);
+    z-index: 2;
+    width: 3px;
+    translate: -50% 0;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(255, 245, 210, 0.15) 12%,
+        rgba(255, 240, 200, 0.95) 50%,
+        rgba(255, 245, 210, 0.15) 88%,
+        transparent 100%
+    );
+    box-shadow:
+        0 0 12px 2px rgba(255, 220, 150, 0.55),
+        0 0 36px 8px rgba(86, 227, 115, 0.22),
+        0 0 36px 8px rgba(232, 93, 4, 0.22);
+    opacity: 0;
+    transition:
+        left 0.85s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.25s ease,
+        box-shadow 0.4s ease;
+}
+
+/* Line visible while sweeping; soft fade at the ends */
+#two-realms.is-realm-wiping .realm-wipe-line {
+    opacity: 1;
+}
+
+#two-realms.is-realm-live .realm-wipe-line,
+#two-realms.chamber--live .realm-wipe-line {
+    box-shadow:
+        0 0 14px 3px rgba(255, 200, 120, 0.65),
+        0 0 40px 10px rgba(232, 93, 4, 0.35);
+}
+
+#two-realms.is-realm-live .realm-heat,
+#two-realms.chamber--live .realm-heat {
+    background: radial-gradient(
+        circle,
+        rgba(255, 140, 50, 0.36) 0%,
+        rgba(232, 93, 4, 0.12) 42%,
+        transparent 72%
+    );
+}
+
 /* Two Realms — larger maze, bubble, and figure */
 #two-realms .chamber-visual {
     min-height: clamp(440px, 56vw, 720px);
@@ -2307,6 +2509,22 @@ img, h1, h2, p {
 #vault .chamber-char {
     width: min(100%, 820px);
     max-height: 760px;
+}
+
+#vault .vault-char-glow {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+}
+
+#vault .chamber-visual:hover .vault-char-glow,
+#vault .chamber-visual:focus-within .vault-char-glow {
+    opacity: 1;
 }
 
 /* ——— War Table ——— */
@@ -2401,8 +2619,8 @@ img, h1, h2, p {
     }
 }
 
-/* ——— Treasury ——— */
-.treasury-meter {
+/* ——— economy ——— */
+.economy-meter {
     position: relative;
     display: inline-flex;
     align-items: baseline;
@@ -2410,12 +2628,12 @@ img, h1, h2, p {
     width: fit-content;
 }
 
-.treasury-gold-wrap {
+.economy-gold-wrap {
     position: relative;
     display: inline-block;
 }
 
-.treasury-gold {
+.economy-gold {
     color: #ffc857;
     font-size: 2rem;
     font-weight: 700;
@@ -2423,21 +2641,21 @@ img, h1, h2, p {
     letter-spacing: 0.02em;
 }
 
-.treasury-gold-label {
+.economy-gold-label {
     color: rgba(238, 238, 220, 0.5);
     font-size: 0.85rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
-.treasury-ledger {
+.economy-ledger {
     position: absolute;
-    left: calc(100% + 0.2rem);
-    bottom: 0.25rem;
+    right: -3rem;
+    bottom: -0.5em;
     margin: 0;
     white-space: nowrap;
     color: #ffc857;
-    font-size: 0.82rem;
+    font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     opacity: 0;
@@ -2445,116 +2663,21 @@ img, h1, h2, p {
     transition: opacity 0.25s ease;
 }
 
-.treasury-ledger.is-flash {
+.economy-ledger.is-flash {
     opacity: 1;
 }
 
-.chamber-char.is-granting {
-    animation: treasury-settle 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+/* ——— Entity Support ——— */
+#codex .chamber-char {
+    width: min(62%, 480px);
+    max-width: 48vw;
 }
 
-@keyframes treasury-settle {
-    0% {
-        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
-    }
-    40% {
-        filter: drop-shadow(0 18px 36px rgba(255, 200, 87, 0.35)) brightness(1.12);
-    }
-    100% {
-        filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
-    }
-}
-
-/* ——— Codex — entity glyphs ——— */
-.codex-glyph {
-    position: absolute;
-    z-index: 2;
-    top: 10%;
-    right: 8%;
-    min-width: 4.5rem;
-    padding: 0.55rem 0.85rem;
-    border-radius: 0.4rem;
-    border: 1px solid rgba(86, 227, 115, 0.45);
-    background: rgba(0, 0, 0, 0.62);
-    color: #d8ffe3;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    text-align: center;
-    opacity: 0;
-    transform: translateY(6px);
-    pointer-events: none;
-    transition:
-        opacity 0.35s ease,
-        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.35s ease,
-        color 0.35s ease;
-}
-
-.codex-glyph.is-shown {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-#codex.is-codex-flash .codex-glyph {
-    border-color: rgba(140, 255, 180, 0.8);
-    color: #fff;
-    box-shadow: 0 0 22px rgba(86, 227, 115, 0.28);
-}
-
-#codex.is-codex-flash .chamber-visual {
-    filter: none;
-}
-
-#codex .chamber-visual {
-    transition: filter 0.35s ease;
-}
-
-#codex.is-codex-flash .chamber-visual::before {
-    opacity: 1;
-}
-
-#codex .chamber-visual::before {
-    content: "";
-    position: absolute;
-    inset: 18% 12%;
-    z-index: 0;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(86, 227, 115, 0.12) 0%,
-        transparent 68%
-    );
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    pointer-events: none;
-}
-
-.codex-tab {
-    appearance: none;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(255, 255, 255, 0.03);
-    color: rgba(255, 255, 255, 0.78);
-    padding: 0.4rem 0.85rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        color 0.25s ease;
-}
-
-.codex-tab:hover {
-    border-color: rgba(86, 227, 115, 0.4);
-    color: #fff;
-}
-
-.codex-tab.is-active {
-    background: rgba(86, 227, 115, 0.16);
-    border-color: rgba(86, 227, 115, 0.55);
-    color: #fff;
+/* ——— Management System / Real Live Updates ——— */
+#command .chamber-char,
+#live-pulse .chamber-char {
+    width: min(62%, 480px);
+    max-width: 48vw;
 }
 
 /* ——— Command ——— */
@@ -2594,7 +2717,7 @@ img, h1, h2, p {
 .command-mod.is-active::before,
 .command-mod:focus-visible::before {
     background: var(--chamber-accent);
-    box-shadow: 0 0 10px rgba(86, 227, 115, 0.45);
+    box-shadow: 0 0 10px var(--chamber-glow);
 }
 
 .command-nodes {
@@ -2608,7 +2731,7 @@ img, h1, h2, p {
     position: absolute;
     padding: 0.4rem 0.75rem;
     border-radius: 0.4rem;
-    border: 1px solid rgba(86, 227, 115, 0.06);
+    border: 1px solid var(--chamber-glow);
     background: rgba(0, 0, 0, 0.3);
     color: rgba(238, 238, 220, 0.28);
     font-size: 0.72rem;
@@ -2642,10 +2765,10 @@ img, h1, h2, p {
 
 .command-node.is-lit {
     opacity: 1;
-    color: #d8ffe3;
-    border-color: rgba(86, 227, 115, 0.75);
+    color: #e8ffe8;
+    border-color: var(--chamber-accent);
     background: rgba(0, 0, 0, 0.62);
-    box-shadow: 0 0 28px rgba(86, 227, 115, 0.4);
+    box-shadow: 0 0 28px var(--chamber-glow);
     transform: translateY(-28px);
     animation: command-node-bob 1.8s ease-in-out infinite;
 }
@@ -2671,8 +2794,13 @@ img, h1, h2, p {
 /* ——— Live Pulse — ring ripple ——— */
 .chamber-broadcast {
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 50%;
     z-index: 0;
+    width: min(62%, 480px);
+    max-width: 48vw;
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
     pointer-events: none;
     display: flex;
     align-items: center;
@@ -2684,11 +2812,11 @@ img, h1, h2, p {
 .chamber-broadcast::after {
     content: "";
     position: absolute;
-    width: min(42%, 280px);
+    width: 82%;
     aspect-ratio: 1;
     border-radius: 50%;
-    border: 2px solid rgba(86, 227, 115, 0.45);
-    box-shadow: 0 0 24px rgba(86, 227, 115, 0.2);
+    border: 2px solid rgba(232, 93, 4, 0.5);
+    box-shadow: 0 0 24px rgba(232, 93, 4, 0.25);
     opacity: 0;
     transform: scale(0.55);
 }
@@ -2712,7 +2840,7 @@ img, h1, h2, p {
     }
     100% {
         opacity: 0;
-        transform: scale(2.4);
+        transform: scale(1.55);
     }
 }
 
@@ -2761,8 +2889,8 @@ img, h1, h2, p {
     }
 }
 
-/* ——— Oracle — floating speech near face ——— */
-.oracle-whisper {
+/* ——— analytics — floating speech near face ——— */
+.analytics-whisper {
     position: absolute;
     z-index: 3;
     top: 6%;
@@ -2771,8 +2899,8 @@ img, h1, h2, p {
     margin: 0;
     padding: 0.55rem 0.8rem;
     border-radius: 1rem 1rem 1rem 0.3rem;
-    border: 1px solid rgba(86, 227, 115, 0.4);
-    background: rgba(4, 16, 10, 0.78);
+    border: 1px solid rgba(232, 93, 4, 0.45);
+    background: rgba(24, 10, 4, 0.82);
     color: rgba(238, 238, 220, 0.95);
     font-size: 0.9rem;
     font-style: italic;
@@ -2784,47 +2912,47 @@ img, h1, h2, p {
     backdrop-filter: blur(4px);
 }
 
-.oracle-whisper::before {
+.analytics-whisper::before {
     content: "";
     position: absolute;
     left: 1rem;
     bottom: -7px;
     width: 12px;
     height: 12px;
-    background: rgba(4, 16, 10, 0.78);
-    border-right: 1px solid rgba(86, 227, 115, 0.4);
-    border-bottom: 1px solid rgba(86, 227, 115, 0.4);
+    background: rgba(24, 10, 4, 0.82);
+    border-right: 1px solid rgba(232, 93, 4, 0.45);
+    border-bottom: 1px solid rgba(232, 93, 4, 0.45);
     transform: rotate(45deg);
 }
 
-.oracle-whisper.is-visible,
-.oracle-whisper.is-typing {
+.analytics-whisper.is-visible,
+.analytics-whisper.is-typing {
     opacity: 1;
 }
 
-.oracle-whisper.is-typing::after {
+.analytics-whisper.is-typing::after {
     content: "▍
     display: inline-block;
     margin-left: 1px;
-    animation: oracle-caret 0.7s step-end infinite;
+    animation: analytics-caret 0.7s step-end infinite;
 }
 
-@keyframes oracle-caret {
+@keyframes analytics-caret {
     50% {
         opacity: 0;
     }
 }
 
 .chamber-char.is-reading {
-    animation: oracle-glow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: analytics-glow 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@keyframes oracle-glow {
+@keyframes analytics-glow {
     0% {
         filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
     }
     40% {
-        filter: drop-shadow(0 20px 42px rgba(86, 227, 115, 0.3)) brightness(1.12);
+        filter: drop-shadow(0 20px 42px rgba(232, 93, 4, 0.35)) brightness(1.12);
     }
     100% {
         filter: drop-shadow(0 18px 36px rgba(0, 0, 0, 0.5)) brightness(1);
@@ -2919,7 +3047,7 @@ img, h1, h2, p {
         transform: translateY(-18px);
     }
 
-    .portal-gate-svg {
+    .chamber-portal-gate-svg {
         width: min(92%, 400px);
     }
 
@@ -2932,11 +3060,8 @@ img, h1, h2, p {
         width: min(130%, 680px);
     }
 
-    .treasury-ledger {
-        left: calc(100% + 0.15rem);
-        right: auto;
-        bottom: 0.2rem;
-        font-size: 0.72rem;
+    .economy-ledger {
+        font-size: 0.82rem;
     }
 
     #two-realms .chamber-visual {
@@ -2957,15 +3082,17 @@ img, h1, h2, p {
         height: 52%;
     }
 
-    .oracle-whisper {
+    .analytics-whisper {
         top: 2%;
         left: 10%;
         max-width: min(84%, 18rem);
     }
 
-    .codex-glyph {
-        top: 4%;
-        right: 4%;
+    #codex .chamber-char,
+    #command .chamber-char,
+    #live-pulse .chamber-char {
+        width: min(70%, 360px);
+        max-width: 70vw;
     }
 }
 
@@ -3000,20 +3127,25 @@ img, h1, h2, p {
     .portal-seg,
     .portal-bloom,
     .realm-heat,
+    .realm-layer--orange,
+    .realm-wipe-line,
     .vault-glow,
+    .vault-char-glow,
     .command-node,
-    .treasury-ledger,
-    .oracle-whisper,
-    .codex-glyph {
+    .economy-ledger,
+    .analytics-whisper {
         transition: none;
         animation: none !important;
+    }
+
+    #two-realms {
+        transition: none;
     }
 
     .chamber.is-portal-shimmer .portal-bloom,
     .chamber.is-portal-shimmer .portal-seg--mid,
     .chamber.is-realm-pulse .realm-heat,
     .chamber-char.is-clashing,
-    .chamber-char.is-granting,
     .chamber-char.is-anvil-hit,
     .chamber-char.is-reading,
     .war-board.is-flash {

@@ -276,11 +276,11 @@ Implement these sections in order inside `<main>`:
 3. Two Realms (Dev & Live) — spell ring motif; include accessible Dev|Live control markup (behavior in Step 7)
 4. Vault — lazy assets narrative
 5. War Table — `orc_pvp-transparent.png`
-6. Treasury — `orc_payment-transparent.png`
+6. economy — `orc_payment-transparent.png`
 7. Codex — entities; `orc_promo-transparent.png` as supporting art
 8. Command — management system
 9. Live Pulse — include Publish demo control markup (behavior in Step 7)
-10. Oracle — analytics + AI insights (war-room tone, not purple AI magic); one example insight line
+10. analytics — analytics + AI insights (war-room tone, not purple AI magic); one example insight line
 11. Final summons — `orc_contact-transparent.png` + repeat CTAs
 
 Rules per section:
