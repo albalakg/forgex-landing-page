@@ -19,11 +19,43 @@
     <title>ForgeX — Services</title>
   </head>
   <body class="services-page">
+    <div
+      class="portrait-lock"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="portrait-lock-title"
+      aria-describedby="portrait-lock-copy"
+    >
+      <div class="portrait-lock-inner">
+        <div class="portrait-lock-phone" aria-hidden="true">
+          <span class="portrait-lock-phone-body"></span>
+        </div>
+        <div class="portrait-lock-copy-wrap">
+          <p class="portrait-lock-title" id="portrait-lock-title">
+            Rotate to portrait
+          </p>
+          <p class="portrait-lock-copy" id="portrait-lock-copy">
+            ForgeX stays locked to portrait on phones.
+          </p>
+        </div>
+      </div>
+    </div>
     <navbar class="navbar scrolled">
       <a href="index.html#home" class="navbar-logo">
         <img src="../assets/simple-logo-transparent.png" alt="logo" />
       </a>
-      <div class="navbar-menu">
+      <button
+        class="navbar-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="navbar-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="navbar-menu" id="navbar-menu">
         <div class="navbar-menu-item">
           <a href="services.html">SERVICES</a>
         </div>
@@ -558,6 +590,51 @@
     </footer>
 
     <script>
+      (function () {
+        function tryLockPortrait() {
+          var orientation = screen.orientation || screen.mozOrientation;
+          if (orientation && typeof orientation.lock === "function") {
+            orientation.lock("portrait").catch(function () {});
+          }
+        }
+        tryLockPortrait();
+        window.addEventListener("orientationchange", tryLockPortrait);
+        document.addEventListener("click", tryLockPortrait, { once: true });
+      })();
+    </script>
+    <script>
+      (function () {
+        const navbar = document.querySelector(".navbar");
+        const toggle = document.querySelector(".navbar-toggle");
+        const menu = document.getElementById("navbar-menu");
+        if (!navbar || !toggle || !menu) return;
+
+        function setMenuOpen(open) {
+          navbar.classList.toggle("is-open", open);
+          document.body.classList.toggle("nav-open", open);
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+          toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        }
+
+        toggle.addEventListener("click", function () {
+          setMenuOpen(!navbar.classList.contains("is-open"));
+        });
+
+        menu.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            setMenuOpen(false);
+          });
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") setMenuOpen(false);
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 900) setMenuOpen(false);
+        });
+      })();
+
       (function () {
         const reduceMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
