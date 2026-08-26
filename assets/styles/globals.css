@@ -1,0 +1,673 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/geist-mono';
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Map Tailwind dark: variant to ForgeX data-theme (not .dark class) */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* -------------------------------------------------------------------------- */
+/* ForgeX design tokens — source of truth (see docs/specs/design/01-foundations) */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  /* Color — light (Aurora phase) */
+  --fx-bg: #e8eef5;
+  --fx-surface: #ffffff;
+  --fx-surface-muted: #f9fafb;
+  --fx-row-bg: #f9fafb;
+  --fx-input-bg: #ffffff;
+  --fx-border: #e4e4e7;
+  --fx-border-strong: #d4d4d8;
+  --fx-text: #18181b;
+  --fx-text-muted: #52525b;
+  --fx-text-subtle: #a1a1aa;
+  --fx-accent: #2563eb;
+  --fx-accent-hover: #1d4ed8;
+  --fx-accent-subtle: #eff6ff;
+  --fx-primary: #18181b;
+  --fx-primary-hover: #27272a;
+  --fx-primary-fg: #ffffff;
+  --fx-featured: #ffc82c;
+  --fx-featured-fg: #18181b;
+  --fx-icon-muted: #71717a;
+  --fx-icon-active: #18181b;
+  --fx-focus: #3b82f6;
+  --fx-danger: #e11d48;
+  --fx-danger-subtle: #ffe4e6;
+  --fx-warning: #d97706;
+  --fx-warning-subtle: #fef3c7;
+  --fx-success: #0d9488;
+  --fx-success-subtle: #e6fffa;
+  --fx-info: #2563eb;
+  --fx-info-subtle: #eff6ff;
+
+  /* Aurora canvas — two-color wash (mint + sky) */
+  --fx-aurora-mint: #c8ead8;
+  --fx-aurora-sky: #b9e0fb;
+
+  /* Glass surfaces — lower opacity so aurora + cards separate */
+  --fx-glass-bg: rgba(255, 255, 255, 0.5);
+  --fx-glass-border: rgba(255, 255, 255, 0.72);
+  --fx-glass-blur: 30px;
+
+  /* Inner cards — frosted glass over the app frame */
+  --fx-card-glass-bg: rgba(255, 255, 255, 0.4);
+  --fx-card-glass-bg-hover: rgba(255, 255, 255, 0.56);
+  --fx-card-glass-border: rgba(255, 255, 255, 0.78);
+  --fx-card-glass-blur: 20px;
+  --fx-inset-glass-bg: rgba(255, 255, 255, 0.28);
+
+  /* Status chips — light (teal / amber / rose) */
+  --fx-status-draft-bg: #f4f4f5;
+  --fx-status-draft-fg: #71717a;
+  --fx-status-test-bg: #fef3c7;
+  --fx-status-test-fg: #b45309;
+  --fx-status-live-bg: #e6fffa;
+  --fx-status-live-fg: #0f766e;
+  --fx-status-archived-bg: #f4f4f5;
+  --fx-status-archived-fg: #a1a1aa;
+  --fx-status-failed-bg: #ffe4e6;
+  --fx-status-failed-fg: #9f1239;
+  --fx-status-pending-bg: #eff6ff;
+  --fx-status-pending-fg: #2563eb;
+
+  /* Typography */
+  --font-sans: 'Inter Variable', 'Inter', 'Segoe UI', 'Helvetica Neue',
+    sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', 'Consolas', 'Menlo',
+    monospace;
+
+  --fx-text-xs: 0.75rem; /* 12 */
+  --fx-leading-xs: 1rem; /* 16 */
+  --fx-weight-xs: 500;
+
+  --fx-text-sm: 0.8125rem; /* 13 */
+  --fx-leading-sm: 1.125rem; /* 18 */
+  --fx-weight-sm: 500;
+
+  --fx-text-md: 0.875rem; /* 14 */
+  --fx-leading-md: 1.25rem; /* 20 */
+  --fx-weight-md: 500;
+
+  --fx-text-lg: 1rem; /* 16 */
+  --fx-leading-lg: 1.5rem; /* 24 */
+  --fx-weight-lg: 600;
+
+  --fx-text-xl: 1.25rem; /* 20 */
+  --fx-leading-xl: 1.75rem; /* 28 */
+  --fx-weight-xl: 650;
+
+  --fx-text-2xl: 1.5rem; /* 24 */
+  --fx-leading-2xl: 2rem; /* 32 */
+  --fx-weight-2xl: 650;
+
+  /* Spacing (4px grid) */
+  --fx-space-1: 0.25rem; /* 4 */
+  --fx-space-2: 0.5rem; /* 8 */
+  --fx-space-3: 0.75rem; /* 12 */
+  --fx-space-4: 1rem; /* 16 */
+  --fx-space-5: 1.25rem; /* 20 */
+  --fx-space-6: 1.5rem; /* 24 */
+  --fx-space-8: 2rem; /* 32 */
+  --fx-space-10: 2.5rem; /* 40 */
+  --fx-space-12: 3rem; /* 48 */
+
+  /* Radius */
+  --fx-radius-sm: 0.5rem; /* 8 */
+  --fx-radius-md: 0.625rem; /* 10 */
+  --fx-radius-lg: 0.875rem; /* 14 */
+  --fx-radius-xl: 0.75rem; /* 12 — tooltips / action bars */
+  --fx-radius-2xl: 1rem; /* 16 — cards */
+  --fx-radius-app: 2rem; /* 32 — outer app */
+  --fx-radius-full: 9999px;
+
+  /* Elevation */
+  --fx-shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.06);
+  --fx-shadow-md: 0 8px 24px rgba(17, 24, 39, 0.12);
+  --fx-shadow-lg: 0 16px 40px rgba(17, 24, 39, 0.18);
+  --fx-shadow-card: 0 8px 28px -6px rgba(15, 23, 42, 0.12),
+    0 2px 8px -2px rgba(15, 23, 42, 0.06);
+  --fx-shadow-glass: 0 8px 28px -6px rgba(15, 23, 42, 0.08),
+    0 2px 8px -2px rgba(15, 23, 42, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --fx-shadow-tooltip: 0 10px 25px -5px rgba(0, 0, 0, 0.25);
+  --fx-shadow-focus: 0 0 0 3px color-mix(in srgb, var(--fx-focus) 22%, transparent);
+  --fx-shadow-danger: 0 0 0 3px color-mix(in srgb, var(--fx-danger) 22%, transparent);
+
+  /* Shell geometry */
+  --fx-topbar-h: 56px;
+  --fx-sidebar-w: 240px;
+  --fx-sidebar-w-collapsed: 64px;
+  --fx-dock-w: 60px;
+  --fx-beacon-w: 340px;
+  --fx-app-radius: 32px;
+  --fx-drawer-w: min(320px, 85vw);
+  --fx-content-max: 1200px;
+
+  /* Density (comfortable defaults) */
+  --fx-control-h: 2.5rem; /* 40 */
+  --fx-table-row-h: 3rem; /* 48 */
+  --fx-sidebar-item-h: 2.5rem; /* 40 */
+  --fx-page-pad: 1.5rem; /* 24 */
+
+  /* Z-index */
+  --fx-z-base: 0;
+  --fx-z-sticky: 20;
+  --fx-z-sidebar: 30;
+  --fx-z-topbar: 40;
+  --fx-z-dropdown: 50;
+  --fx-z-overlay: 60;
+  --fx-z-modal: 70;
+  --fx-z-toast: 80;
+
+  /* Focus ring */
+  --fx-focus-ring: 0 0 0 2px var(--fx-surface), 0 0 0 4px var(--fx-focus);
+
+  /* Motion */
+  --fx-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fx-duration-fast: 100ms;
+  --fx-duration-normal: 180ms;
+  --fx-duration-slow: 220ms;
+
+  /* shadcn semantic tokens → ForgeX (live via --fx-* on theme switch) */
+  --background: var(--fx-bg);
+  --foreground: var(--fx-text);
+  --card: var(--fx-surface);
+  --card-foreground: var(--fx-text);
+  --popover: var(--fx-surface);
+  --popover-foreground: var(--fx-text);
+  --primary: var(--fx-primary);
+  --primary-foreground: var(--fx-primary-fg);
+  --secondary: var(--fx-surface-muted);
+  --secondary-foreground: var(--fx-text);
+  --muted: var(--fx-surface-muted);
+  --muted-foreground: var(--fx-text-muted);
+  --accent: var(--fx-surface-muted);
+  --accent-foreground: var(--fx-text);
+  --destructive: var(--fx-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--fx-border);
+  --input: var(--fx-border);
+  --ring: var(--fx-focus);
+  --radius: var(--fx-radius-md);
+}
+
+[data-theme='dark'] {
+  --fx-bg: #050506;
+  --fx-surface: #18181b;
+  --fx-surface-muted: #27272a;
+  --fx-row-bg: #27272a;
+  --fx-glass-bg: rgba(9, 9, 11, 0.62);
+  --fx-glass-border: rgba(63, 63, 70, 0.55);
+  --fx-card-glass-bg: rgba(24, 24, 27, 0.36);
+  --fx-card-glass-bg-hover: rgba(39, 39, 42, 0.5);
+  --fx-card-glass-border: rgba(255, 255, 255, 0.1);
+  --fx-inset-glass-bg: rgba(255, 255, 255, 0.05);
+  --fx-aurora-mint: #164a30;
+  --fx-aurora-sky: #163a50;
+  --fx-input-bg: #27272a;
+  --fx-border: #3f3f46;
+  --fx-border-strong: #52525b;
+  --fx-text: #fafafa;
+  --fx-text-muted: #a1a1aa;
+  --fx-text-subtle: #71717a;
+  --fx-accent: #3b82f6;
+  --fx-accent-hover: #60a5fa;
+  --fx-accent-subtle: #172554;
+  --fx-focus: #3b82f6;
+  --fx-danger: #f87171;
+  --fx-danger-subtle: #450a0a;
+  --fx-warning: #fbbf24;
+  --fx-warning-subtle: #422006;
+  --fx-success: #34d399;
+  --fx-success-subtle: #052e1c;
+  --fx-info: #60a5fa;
+  --fx-info-subtle: #172554;
+  --fx-icon-muted: #a1a1aa;
+  --fx-icon-active: #fafafa;
+
+  /* Status chips — dark (derived from semantic pairs) */
+  --fx-status-draft-bg: var(--fx-surface-muted);
+  --fx-status-draft-fg: var(--fx-text-muted);
+  --fx-status-test-bg: var(--fx-warning-subtle);
+  --fx-status-test-fg: var(--fx-warning);
+  --fx-status-live-bg: var(--fx-success-subtle);
+  --fx-status-live-fg: var(--fx-success);
+  --fx-status-archived-bg: var(--fx-surface-muted);
+  --fx-status-archived-fg: var(--fx-text-subtle);
+  --fx-status-failed-bg: var(--fx-danger-subtle);
+  --fx-status-failed-fg: var(--fx-danger);
+  --fx-status-pending-bg: var(--fx-info-subtle);
+  --fx-status-pending-fg: var(--fx-info);
+
+  --fx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --fx-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --fx-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --fx-shadow-card: 0 8px 28px -6px rgba(0, 0, 0, 0.55),
+    0 2px 8px -2px rgba(0, 0, 0, 0.35);
+  --fx-shadow-glass: 0 8px 28px -6px rgba(0, 0, 0, 0.4),
+    0 2px 8px -2px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+[data-density='compact'] {
+  --fx-control-h: 2.25rem; /* 36 */
+  --fx-table-row-h: 2.5rem; /* 40 */
+  --fx-sidebar-item-h: 2.25rem; /* 36 */
+  --fx-page-pad: 1rem; /* 16 */
+  --fx-text-md: 0.8125rem; /* 13 */
+  --fx-leading-md: 1.125rem; /* 18 */
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tailwind theme bridge — utilities resolve to live --fx-* values            */
+/* -------------------------------------------------------------------------- */
+
+@theme inline {
+  /* Colors */
+  --color-fx-bg: var(--fx-bg);
+  --color-fx-surface: var(--fx-surface);
+  --color-fx-surface-muted: var(--fx-surface-muted);
+  --color-fx-input-bg: var(--fx-input-bg);
+  --color-fx-border: var(--fx-border);
+  --color-fx-border-strong: var(--fx-border-strong);
+  --color-fx-text: var(--fx-text);
+  --color-fx-muted: var(--fx-text-muted);
+  --color-fx-subtle: var(--fx-text-subtle);
+  --color-fx-accent: var(--fx-accent);
+  --color-fx-accent-hover: var(--fx-accent-hover);
+  --color-fx-accent-subtle: var(--fx-accent-subtle);
+  --color-fx-focus: var(--fx-focus);
+  --color-fx-danger: var(--fx-danger);
+  --color-fx-danger-subtle: var(--fx-danger-subtle);
+  --color-fx-warning: var(--fx-warning);
+  --color-fx-warning-subtle: var(--fx-warning-subtle);
+  --color-fx-success: var(--fx-success);
+  --color-fx-success-subtle: var(--fx-success-subtle);
+  --color-fx-info: var(--fx-info);
+  --color-fx-info-subtle: var(--fx-info-subtle);
+
+  /* Status chip colors */
+  --color-fx-status-draft-bg: var(--fx-status-draft-bg);
+  --color-fx-status-draft-fg: var(--fx-status-draft-fg);
+  --color-fx-status-test-bg: var(--fx-status-test-bg);
+  --color-fx-status-test-fg: var(--fx-status-test-fg);
+  --color-fx-status-live-bg: var(--fx-status-live-bg);
+  --color-fx-status-live-fg: var(--fx-status-live-fg);
+  --color-fx-status-archived-bg: var(--fx-status-archived-bg);
+  --color-fx-status-archived-fg: var(--fx-status-archived-fg);
+  --color-fx-status-failed-bg: var(--fx-status-failed-bg);
+  --color-fx-status-failed-fg: var(--fx-status-failed-fg);
+  --color-fx-status-pending-bg: var(--fx-status-pending-bg);
+  --color-fx-status-pending-fg: var(--fx-status-pending-fg);
+
+  /* Fonts */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  /* Radius */
+  --radius-sm: var(--fx-radius-sm);
+  --radius-md: var(--fx-radius-md);
+  --radius-lg: var(--fx-radius-lg);
+  --radius-full: var(--fx-radius-full);
+  --radius-xl: calc(var(--fx-radius-lg) + 0.25rem);
+
+  /* shadcn semantic colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Spacing aliases (p-fx-1, gap-fx-4, …) */
+  --spacing-fx-1: var(--fx-space-1);
+  --spacing-fx-2: var(--fx-space-2);
+  --spacing-fx-3: var(--fx-space-3);
+  --spacing-fx-4: var(--fx-space-4);
+  --spacing-fx-5: var(--fx-space-5);
+  --spacing-fx-6: var(--fx-space-6);
+  --spacing-fx-8: var(--fx-space-8);
+  --spacing-fx-10: var(--fx-space-10);
+  --spacing-fx-12: var(--fx-space-12);
+
+  /* Shadows */
+  --shadow-fx-sm: var(--fx-shadow-sm);
+  --shadow-fx-md: var(--fx-shadow-md);
+  --shadow-fx-lg: var(--fx-shadow-lg);
+  --shadow-fx-focus: var(--fx-shadow-focus);
+  --shadow-fx-danger: var(--fx-shadow-danger);
+  --shadow-fx-card: var(--fx-shadow-card);
+  --shadow-fx-glass: var(--fx-shadow-glass);
+  --shadow-fx-tooltip: var(--fx-shadow-tooltip);
+
+  --color-fx-glass-bg: var(--fx-glass-bg);
+  --color-fx-glass-border: var(--fx-glass-border);
+  --color-fx-card-glass-bg: var(--fx-card-glass-bg);
+  --color-fx-card-glass-hover: var(--fx-card-glass-bg-hover);
+  --color-fx-card-glass-border: var(--fx-card-glass-border);
+  --color-fx-inset-glass: var(--fx-inset-glass-bg);
+
+  --color-fx-primary: var(--fx-primary);
+  --color-fx-primary-hover: var(--fx-primary-hover);
+  --color-fx-primary-fg: var(--fx-primary-fg);
+  --color-fx-featured: var(--fx-featured);
+  --color-fx-featured-fg: var(--fx-featured-fg);
+  --color-fx-text-muted: var(--fx-text-muted);
+  --color-fx-text-subtle: var(--fx-text-subtle);
+  --color-fx-row: var(--fx-row-bg);
+  --color-fx-icon-muted: var(--fx-icon-muted);
+  --color-fx-icon-active: var(--fx-icon-active);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base                                                                       */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--fx-bg);
+    color: var(--fx-text);
+    font-family: var(--font-sans);
+    font-size: var(--fx-text-md);
+    line-height: var(--fx-leading-md);
+    font-weight: var(--fx-weight-md);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--fx-focus-ring);
+  }
+
+  /* Interactive affordance — override Tailwind preflight cursor: default */
+  button:not(:disabled):not([aria-disabled='true']),
+  [role='button']:not([aria-disabled='true']),
+  a[href],
+  summary,
+  label[for],
+  select:not(:disabled),
+  input[type='button']:not(:disabled),
+  input[type='submit']:not(:disabled),
+  input[type='reset']:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  input[type='file']:not(:disabled),
+  [role='menuitem'],
+  [role='menuitemcheckbox'],
+  [role='menuitemradio'],
+  [role='option'],
+  [role='tab'],
+  [role='switch'],
+  [role='checkbox'],
+  [role='radio'],
+  [role='combobox'],
+  [role='link'],
+  [role='treeitem'] {
+    cursor: pointer;
+  }
+}
+
+/* Density — tighten common shell/control sizes when compact */
+[data-density='compact'] [data-slot='button'][data-size='default'] {
+  height: var(--fx-control-h);
+}
+
+[data-density='compact'] [data-slot='button'][data-size='icon'] {
+  width: var(--fx-control-h);
+  height: var(--fx-control-h);
+}
+
+[data-density='compact'] [data-slot='input'],
+[data-density='compact'] [data-slot='select-trigger'] {
+  height: var(--fx-control-h);
+}
+
+[data-density='compact'] [data-sidebar-link] {
+  min-height: var(--fx-sidebar-item-h);
+}
+
+[data-density='compact'] tbody tr {
+  height: var(--fx-table-row-h);
+}
+
+/* Keep large icon buttons at least 40px on mobile for touch */
+@media (max-width: 767px) {
+  [data-density='compact'] [data-slot='button'][data-size='icon-lg'] {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+/* Skip link — first focusable when tabbing into the shell */
+.fx-skip-link {
+  position: absolute;
+  left: var(--fx-space-3);
+  top: var(--fx-space-3);
+  z-index: calc(var(--fx-z-toast) + 1);
+  transform: translateY(-200%);
+  border-radius: var(--fx-radius-md);
+  background-color: var(--fx-surface);
+  padding: var(--fx-space-2) var(--fx-space-3);
+  font-size: var(--fx-text-sm);
+  font-weight: 600;
+  color: var(--fx-text);
+  box-shadow: var(--fx-shadow-md);
+  text-decoration: none;
+}
+
+.fx-skip-link:focus {
+  transform: translateY(0);
+}
+
+.fx-skip-link:focus-visible {
+  box-shadow: var(--fx-focus-ring), var(--fx-shadow-md);
+}
+
+/* Aurora canvas + glass app shell */
+.fx-aurora-canvas {
+  background-color: var(--fx-aurora-sky);
+  background-image: radial-gradient(
+    ellipse 90% 75% at 12% 8%,
+    var(--fx-aurora-mint),
+    transparent 68%
+  );
+}
+
+.fx-glass-app {
+  background: var(--fx-glass-bg);
+  backdrop-filter: blur(var(--fx-glass-blur));
+  -webkit-backdrop-filter: blur(var(--fx-glass-blur));
+  border: 1px solid var(--fx-glass-border);
+}
+
+.fx-glass-chrome {
+  background: color-mix(in srgb, var(--fx-glass-bg) 88%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+@layer components {
+  .fx-glass-card {
+    background: var(--fx-card-glass-bg);
+    backdrop-filter: blur(var(--fx-card-glass-blur));
+    -webkit-backdrop-filter: blur(var(--fx-card-glass-blur));
+    border: 1px solid var(--fx-card-glass-border);
+    box-shadow: var(--fx-shadow-glass);
+    transition: background-color var(--fx-duration-normal) var(--fx-ease-standard);
+  }
+
+  .fx-glass-interactive:hover {
+    background: var(--fx-card-glass-bg-hover);
+  }
+
+  .fx-glass-inset {
+    background: var(--fx-inset-glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--fx-card-glass-border);
+  }
+
+  .fx-progress-fill-glow {
+    position: relative;
+    background-image: linear-gradient(
+      90deg,
+      var(--fx-success) 0%,
+      #2dd4bf 28%,
+      var(--fx-accent) 62%,
+      #818cf8 82%,
+      var(--fx-featured) 100%
+    );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 0 8px color-mix(in srgb, var(--fx-success) 75%, transparent),
+      0 0 16px color-mix(in srgb, var(--fx-accent) 65%, transparent),
+      0 0 22px color-mix(in srgb, var(--fx-featured) 50%, transparent);
+  }
+
+  .fx-progress-fill-glow::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 0.625rem;
+    height: 0.625rem;
+    translate: 30% -50%;
+    border-radius: 9999px;
+    background: #fff;
+    box-shadow:
+      0 0 6px 1px #fff,
+      0 0 10px 4px color-mix(in srgb, var(--fx-featured) 85%, transparent),
+      0 0 18px 7px color-mix(in srgb, var(--fx-accent) 55%, transparent);
+    pointer-events: none;
+  }
+}
+
+/* Overlay-style pill scrollbar — thin, rounded, theme-aware */
+:root {
+  --fx-scrollbar-size: 10px;
+  --fx-scrollbar-thumb: color-mix(in srgb, var(--fx-text) 20%, transparent);
+  --fx-scrollbar-thumb-hover: color-mix(in srgb, var(--fx-text) 38%, transparent);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--fx-scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: var(--fx-scrollbar-size);
+  height: var(--fx-scrollbar-size);
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--fx-scrollbar-thumb);
+  background-clip: content-box;
+  border: 3px solid transparent;
+  border-radius: var(--fx-radius-full);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--fx-scrollbar-thumb-hover);
+}
+
+*::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.fx-scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.fx-scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Transparent tracker table — glass shows through; whisper hover on cells */
+[data-slot='tracker-table'] tbody td {
+  transition:
+    background-color var(--fx-duration-fast) var(--fx-ease-standard),
+    border-radius var(--fx-duration-fast) var(--fx-ease-standard);
+}
+
+[data-slot='tracker-table'] tbody tr:hover td {
+  background-color: color-mix(in srgb, var(--fx-text) 4%, transparent);
+}
+
+[data-slot='tracker-table'] tbody tr:hover td:first-child,
+[data-slot='tracker-table'] tbody tr[data-state='selected'] td:first-child,
+[data-slot='tracker-table'] tbody tr:has([aria-expanded='true']) td:first-child {
+  border-top-left-radius: var(--fx-radius-xl);
+  border-bottom-left-radius: var(--fx-radius-xl);
+}
+
+[data-slot='tracker-table'] tbody tr:hover td:last-child,
+[data-slot='tracker-table'] tbody tr[data-state='selected'] td:last-child,
+[data-slot='tracker-table'] tbody tr:has([aria-expanded='true']) td:last-child {
+  border-top-right-radius: var(--fx-radius-xl);
+  border-bottom-right-radius: var(--fx-radius-xl);
+}
+
+[data-slot='tracker-table'] tbody tr[data-state='selected'] td,
+[data-slot='tracker-table'] tbody tr:has([aria-expanded='true']) td {
+  background-color: color-mix(in srgb, var(--fx-text) 5.5%, transparent);
+}
+
+/* Reduced motion — instant transitions; keep loading spinners near-instant */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Kill overlay scale springs (palette / dialog zoom utilities) */
+  [data-slot='dialog-content'],
+  [data-slot='sheet-content'],
+  [data-slot='popover-content'],
+  [data-slot='dropdown-menu-content'] {
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+  }
+}
